@@ -50,28 +50,28 @@ export function BooksPage({ settings, books, onNavigate }: BooksPageProps) {
   };
 
   return (
-    <div className="bg-[#F5F1E8]">
-      <section className="py-16 lg:py-24 border-b border-[#D8C6A5]/60">
+    <div className="bg-[#FFF9EF]">
+      <section className="py-16 lg:py-24 bg-[#F0E2F1] border-b border-[#E0CCE3]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-6">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-6">
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="hover:text-[#234C38] transition-colors"
+              className="hover:text-[#54205F] transition-colors"
             >
               Início
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#1F2D26]">Livros</span>
+            <span className="text-[#54205F] font-medium">Livros</span>
           </nav>
 
           <div className="max-w-2xl">
-            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.2rem)] font-medium leading-[1.15] text-[#1F2D26]">
+            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.2rem)] font-medium leading-[1.15] text-[#54205F]">
               Livros de Glaucia Freitas
             </h1>
-            <p className="mt-5 font-sans text-base sm:text-lg leading-[1.75] text-[#4A5850]">
+            <p className="mt-5 font-sans text-base sm:text-lg leading-[1.75] text-[#303033]">
               Conhecimento, reflexão e ferramentas práticas para diferentes jornadas de
               desenvolvimento pessoal.
             </p>
@@ -79,12 +79,12 @@ export function BooksPage({ settings, books, onNavigate }: BooksPageProps) {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 space-y-20">
           {books.map((book, idx) => (
             <article
               key={book.id}
-              className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-[#D8C6A5]/65 last:border-b-0 last:pb-0"
+              className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-[#E0CCE3] last:border-b-0 last:pb-0"
             >
               <div
                 className={`md:col-span-4 ${
@@ -105,28 +105,28 @@ export function BooksPage({ settings, books, onNavigate }: BooksPageProps) {
                   idx % 2 === 1 ? 'md:order-1' : 'md:order-2'
                 }`}
               >
-                <p className="font-sans text-xs text-[#68716B] tracking-[0.03em]">
+                <p className="font-sans text-xs text-[#557A19] font-medium tracking-[0.03em]">
                   {book.category}
                 </p>
-                <h2 className="mt-2 font-serif text-[clamp(1.75rem,3vw,2.4rem)] font-medium leading-[1.2] text-[#1F2D26]">
+                <h2 className="mt-2 font-serif text-[clamp(1.75rem,3vw,2.4rem)] font-medium leading-[1.2] text-[#54205F]">
                   <a
                     href={`/livros/${book.slug}`}
                     onClick={(e) => handleLink(e, `/livros/${book.slug}`)}
-                    className="hover:text-[#234C38] transition-colors"
+                    className="hover:text-[#41174A] transition-colors"
                   >
                     {book.title}
                   </a>
                 </h2>
-                <p className="mt-2 font-serif italic text-lg text-[#43534B]">
+                <p className="mt-2 font-serif italic text-lg text-[#5E5C63]">
                   {book.subtitle}
                 </p>
-                <p className="mt-5 font-sans text-base leading-[1.8] text-[#3F4D46] max-w-[60ch]">
+                <p className="mt-5 font-sans text-base leading-[1.8] text-[#303033] max-w-[60ch]">
                   {book.commercial_description}
                 </p>
 
                 {book.themes.length > 0 && (
-                  <p className="mt-5 font-sans text-sm text-[#68716B]">
-                    <span className="font-medium text-[#1F2D26]">Temas principais:</span>{' '}
+                  <p className="mt-5 font-sans text-sm text-[#5E5C63]">
+                    <span className="font-medium text-[#54205F]">Temas principais:</span>{' '}
                     {book.themes.join(' · ')}
                   </p>
                 )}
@@ -135,10 +135,10 @@ export function BooksPage({ settings, books, onNavigate }: BooksPageProps) {
                   <a
                     href={`/livros/${book.slug}`}
                     onClick={(e) => handleLink(e, `/livros/${book.slug}`)}
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-6 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
                   >
                     Conheça o livro
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
                   </a>
                 </div>
               </div>

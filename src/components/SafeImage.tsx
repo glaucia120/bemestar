@@ -27,11 +27,11 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#EBE4D6] text-[#234C38]/70 px-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F0E2F1] text-[#78A928] px-6 text-center ${className}`}
       >
         <BookOpen className="w-7 h-7 stroke-[1.5] mb-2" aria-hidden="true" />
         {fallbackLabel && (
-          <span className="font-serif text-sm text-[#1F2D26]/80 max-w-[18ch]">
+          <span className="font-serif text-sm text-[#54205F] max-w-[18ch]">
             {fallbackLabel}
           </span>
         )}

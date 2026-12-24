@@ -12,35 +12,34 @@ const THEME_STYLES: Record<
   { bg: string; border: string; accent: string; title: string; meta: string; spine: string }
 > = {
   forest: {
-    bg: 'bg-[#234C38]',
-    border: 'border-[#D8C6A5]/40',
-    accent: 'text-[#D8C6A5]',
-    title: 'text-[#F5F1E8]',
-    meta: 'text-[#D8C6A5]/85',
-    spine: 'from-[#163124] via-transparent to-transparent',
+    bg: 'bg-[#54205F]',
+    border: 'border-[#F0E2F1]/40',
+    accent: 'text-[#F0E2F1]',
+    title: 'text-[#FFF9EF]',
+    meta: 'text-[#F0E2F1]/90',
+    spine: 'from-[#3B1543] via-transparent to-transparent',
   },
   navy: {
-    bg: 'bg-[#263B52]',
-    border: 'border-[#D8C6A5]/40',
-    accent: 'text-[#D8C6A5]',
-    title: 'text-[#F5F1E8]',
-    meta: 'text-[#D8C6A5]/85',
-    spine: 'from-[#172636] via-transparent to-transparent',
+    bg: 'bg-[#41174A]',
+    border: 'border-[#78A928]/55',
+    accent: 'text-[#B9DB7A]',
+    title: 'text-[#FFF9EF]',
+    meta: 'text-[#F0E2F1]/90',
+    spine: 'from-[#2A0E30] via-transparent to-transparent',
   },
   sage: {
-    bg: 'bg-[#3B5946]',
-    border: 'border-[#F5F1E8]/35',
-    accent: 'text-[#E7DAC1]',
-    title: 'text-[#F5F1E8]',
-    meta: 'text-[#E7DAC1]/85',
-    spine: 'from-[#253A2D] via-transparent to-transparent',
+    bg: 'bg-[#557A19]',
+    border: 'border-[#FFF9EF]/40',
+    accent: 'text-[#FFF9EF]',
+    title: 'text-[#FFF9EF]',
+    meta: 'text-[#FFF9EF]/90',
+    spine: 'from-[#3D5911] via-transparent to-transparent',
   },
 };
 
 /**
- * Loads the official book cover from /public/images/books/ (or uploaded URL in /admin).
- * Until the official cover file is provided, renders a refined cloth-bound editorial
- * typographic jacket without substituting a generic stock image or showing a broken frame.
+ * Loads the official book cover (ImageKit URL or uploaded cover in /admin).
+ * Falls back cleanly to a refined brand-palette typographic jacket if unavailable.
  */
 export function BookCover({ book, size = 'card', className = '' }: BookCoverProps) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -64,7 +63,7 @@ export function BookCover({ book, size = 'card', className = '' }: BookCoverProp
 
   return (
     <div
-      className={`relative aspect-[3/4] w-full overflow-hidden rounded-[6px] shadow-[0_14px_34px_-14px_rgba(31,45,38,0.28)] select-none ${className}`}
+      className={`relative aspect-[3/4] w-full overflow-hidden rounded-[6px] shadow-[0_14px_34px_-14px_rgba(84,32,95,0.28)] select-none ${className}`}
     >
       {showImage ? (
         <img
@@ -79,12 +78,10 @@ export function BookCover({ book, size = 'card', className = '' }: BookCoverProp
         <div
           className={`relative flex h-full w-full flex-col justify-between ${theme.bg} ${padClass}`}
         >
-          {/* Subtle book spine shadow */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r ${theme.spine} opacity-80`}
           />
-          {/* Inner hairline editorial frame */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-3 sm:inset-4 border ${theme.border}`}
@@ -100,18 +97,24 @@ export function BookCover({ book, size = 'card', className = '' }: BookCoverProp
             <svg
               aria-hidden="true"
               viewBox="0 0 64 14"
-              className={`w-12 h-3 mb-4 opacity-70 ${theme.accent}`}
+              className={`w-12 h-3 mb-4 opacity-80 ${theme.accent}`}
               fill="none"
             >
               <line x1="0" y1="7" x2="22" y2="7" stroke="currentColor" strokeWidth="1" />
-              <path d="M32 2C35 5 35 9 32 12C29 9 29 5 32 2Z" stroke="currentColor" strokeWidth="1" />
+              <path
+                d="M32 2C35 5 35 9 32 12C29 9 29 5 32 2Z"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
               <line x1="42" y1="7" x2="64" y2="7" stroke="currentColor" strokeWidth="1" />
             </svg>
             <h3 className={`font-serif font-medium ${titleClass} ${theme.title}`}>
               {book.title}
             </h3>
             {size !== 'small' && (
-              <p className={`mt-3 font-sans text-xs sm:text-[13px] leading-relaxed max-w-[24ch] ${theme.meta}`}>
+              <p
+                className={`mt-3 font-sans text-xs sm:text-[13px] leading-relaxed max-w-[24ch] ${theme.meta}`}
+              >
                 {book.subtitle}
               </p>
             )}

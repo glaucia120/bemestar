@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Book, SiteSettings } from '../../shared/types.ts';
 import { isSafeExternalUrl } from '../../shared/types.ts';
+import { BrandLogo } from './BrandLogo.tsx';
 
 interface LayoutProps {
   currentPath: string;
@@ -52,27 +53,26 @@ export function Layout({
   ].filter((item) => isSafeExternalUrl(item.url));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F1E8] text-[#1F2D26]">
+    <div className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#303033]">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#234C38] focus:text-white focus:px-4 focus:py-2 focus:rounded"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#54205F] focus:text-white focus:px-4 focus:py-2 focus:rounded"
       >
         Ir para o conteúdo principal
       </a>
 
-      {/* Strict 3-zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#F5F1E8]/95 backdrop-blur-sm border-b border-[#D8C6A5]/65">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line typographic wordmark */}
+      {/* Cream header with horizontal logo mark and purple primary action */}
+      <header className="sticky top-0 z-40 bg-[#FFF9EF]/95 backdrop-blur-sm border-b border-[#E0CCE3]">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 md:h-[74px] flex items-center justify-between gap-8">
           <a
             href="/"
             onClick={(e) => handleNav(e, '/')}
-            className="font-serif text-[21px] font-medium tracking-[-0.01em] text-[#1F2D26] hover:text-[#234C38] transition-colors whitespace-nowrap shrink-0"
+            className="hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+            aria-label="Glaucia Freitas — Início"
           >
-            Glaucia Freitas
+            <BrandLogo variant="light" />
           </a>
 
-          {/* Zone 2: 5 clean single-line navigation links */}
           <nav
             aria-label="Navegação principal"
             className="hidden lg:flex items-center gap-7"
@@ -85,10 +85,10 @@ export function Layout({
                   href={link.path}
                   onClick={(e) => handleNav(e, link.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-sm transition-colors whitespace-nowrap shrink-0 py-1 border-b ${
+                  className={`text-sm transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
                     active
-                      ? 'text-[#234C38] font-medium border-[#234C38]'
-                      : 'text-[#4B5851] hover:text-[#234C38] border-transparent hover:border-[#88A77C]'
+                      ? 'text-[#54205F] font-medium border-[#78A928]'
+                      : 'text-[#303033] hover:text-[#54205F] border-transparent hover:border-[#78A928]/70'
                   }`}
                 >
                   {link.label}
@@ -97,12 +97,11 @@ export function Layout({
             })}
           </nav>
 
-          {/* Zone 3: Single primary action button (desktop) / Hamburger (mobile) */}
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="/livros"
               onClick={(e) => handleNav(e, '/livros')}
-              className="hidden lg:inline-flex items-center justify-center rounded-[4px] bg-[#234C38] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors whitespace-nowrap shrink-0"
+              className="hidden lg:inline-flex items-center justify-center rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#41174A] transition-colors whitespace-nowrap shrink-0"
             >
               Conheça os livros
             </a>
@@ -112,19 +111,18 @@ export function Layout({
               aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={menuOpen}
               aria-controls="menu-mobile"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[4px] text-[#1F2D26] hover:bg-[#EBE4D6] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[4px] text-[#54205F] hover:bg-[#F0E2F1] transition-colors"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Accessible mobile navigation panel */}
         {menuOpen && (
           <nav
             id="menu-mobile"
             aria-label="Navegação móvel"
-            className="lg:hidden border-t border-[#D8C6A5]/65 bg-[#F5F1E8] px-5 py-5"
+            className="lg:hidden border-t border-[#E0CCE3] bg-[#FFF9EF] px-5 py-5"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {
@@ -137,8 +135,8 @@ export function Layout({
                       aria-current={active ? 'page' : undefined}
                       className={`block py-3 px-2 text-base rounded-[4px] transition-colors ${
                         active
-                          ? 'text-[#234C38] font-medium bg-[#EBE4D6]/70'
-                          : 'text-[#2B3831] hover:bg-[#EBE4D6]/50'
+                          ? 'text-[#54205F] font-medium bg-[#F0E2F1]'
+                          : 'text-[#303033] hover:bg-[#F0E2F1]/60'
                       }`}
                     >
                       {link.label}
@@ -150,7 +148,7 @@ export function Layout({
             <a
               href="/livros"
               onClick={(e) => handleNav(e, '/livros')}
-              className="mt-4 flex w-full items-center justify-center rounded-[4px] bg-[#234C38] px-5 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+              className="mt-4 flex w-full items-center justify-center rounded-[4px] bg-[#54205F] px-5 py-3 text-sm font-medium text-white hover:bg-[#41174A] transition-colors"
             >
               Conheça os livros
             </a>
@@ -162,25 +160,26 @@ export function Layout({
         {children}
       </main>
 
-      <footer className="bg-[#1E3B2D] text-[#F5F1E8] border-t border-[#234C38]">
+      <footer className="bg-[#3B1543] text-[#FFF9EF] border-t-2 border-[#78A928]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#F5F1E8]/15">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#F0E2F1]/20">
             <div className="md:col-span-5 space-y-4">
               <a
                 href="/"
                 onClick={(e) => handleNav(e, '/')}
-                className="font-serif text-2xl font-medium tracking-[-0.01em] text-[#F5F1E8] inline-block"
+                className="inline-block hover:opacity-90 transition-opacity"
+                aria-label="Glaucia Freitas — Início"
               >
-                Glaucia Freitas
+                <BrandLogo variant="dark" />
               </a>
-              <p className="font-sans text-sm leading-relaxed text-[#E3DED2] max-w-[38ch]">
+              <p className="font-sans text-sm leading-relaxed text-[#F0E2F1] max-w-[38ch]">
                 {settings.slogan}
               </p>
               {settings.contact_email && (
-                <p className="text-sm text-[#D8C6A5]">
+                <p className="text-sm text-[#FFF9EF]">
                   <a
                     href={`mailto:${settings.contact_email}`}
-                    className="underline underline-offset-4 decoration-[#D8C6A5]/50 hover:decoration-[#D8C6A5]"
+                    className="underline underline-offset-4 decoration-[#78A928] hover:text-[#F0E2F1]"
                   >
                     {settings.contact_email}
                   </a>
@@ -194,7 +193,7 @@ export function Layout({
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-[#E3DED2] hover:text-[#D8C6A5] underline underline-offset-4 decoration-[#F5F1E8]/25 hover:decoration-[#D8C6A5] transition-colors"
+                      className="text-sm text-[#F0E2F1] hover:text-white underline underline-offset-4 decoration-[#78A928]/70 hover:decoration-[#78A928] transition-colors"
                     >
                       {s.label}
                     </a>
@@ -204,8 +203,8 @@ export function Layout({
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <h2 className="font-serif text-base font-medium text-[#D8C6A5]">Navegação</h2>
-              <ul className="space-y-2.5 text-sm text-[#E3DED2]">
+              <h2 className="font-serif text-base font-medium text-[#F0E2F1]">Navegação</h2>
+              <ul className="space-y-2.5 text-sm text-[#EADDF0]">
                 {NAV_LINKS.map((link) => (
                   <li key={link.path}>
                     <a
@@ -230,8 +229,8 @@ export function Layout({
             </div>
 
             <div className="md:col-span-4 space-y-3">
-              <h2 className="font-serif text-base font-medium text-[#D8C6A5]">Livros</h2>
-              <ul className="space-y-2.5 text-sm text-[#E3DED2]">
+              <h2 className="font-serif text-base font-medium text-[#F0E2F1]">Livros</h2>
+              <ul className="space-y-2.5 text-sm text-[#EADDF0]">
                 {books.map((b) => (
                   <li key={b.id}>
                     <a
@@ -247,7 +246,7 @@ export function Layout({
             </div>
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#C7D0C8]">
+          <div className="pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#E0CCE3]">
             <p>
               © {new Date().getFullYear()} Glaucia Freitas — Autora. Todos os direitos reservados.
             </p>

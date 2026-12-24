@@ -218,15 +218,15 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
       title={label}
       aria-label={label}
       onClick={onClick}
-      className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#2B3831] hover:bg-[#EBE4D6] hover:text-[#234C38] transition-colors"
+      className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#303033] hover:bg-[#F0E2F1] hover:text-[#54205F] transition-colors"
     >
       {children}
     </button>
   );
 
   return (
-    <div className="border border-[#D8C6A5] rounded-[6px] bg-white overflow-hidden">
-      <div className="flex flex-wrap items-center gap-1 px-2.5 py-2 bg-[#F5F1E8]/80 border-b border-[#D8C6A5]/70">
+    <div className="border border-[#E0CCE3] rounded-[6px] bg-[#FFFFFF] overflow-hidden">
+      <div className="flex flex-wrap items-center gap-1 px-2.5 py-2 bg-[#FFF9EF] border-b border-[#E0CCE3]">
         <ToolbarBtn label="Título H2" onClick={() => formatBlock('h2')}>
           <Heading2 className="w-4 h-4" />
         </ToolbarBtn>
@@ -237,12 +237,12 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
           type="button"
           title="Parágrafo"
           onClick={() => formatBlock('p')}
-          className="px-2 h-8 rounded-[4px] text-xs font-medium text-[#2B3831] hover:bg-[#EBE4D6] hover:text-[#234C38]"
+          className="px-2 h-8 rounded-[4px] text-xs font-medium text-[#303033] hover:bg-[#F0E2F1] hover:text-[#54205F]"
         >
           P
         </button>
 
-        <span aria-hidden="true" className="w-px h-5 bg-[#D8C6A5] mx-1" />
+        <span aria-hidden="true" className="w-px h-5 bg-[#E0CCE3] mx-1" />
 
         <ToolbarBtn label="Negrito" onClick={() => exec('bold')}>
           <Bold className="w-4 h-4" />
@@ -251,7 +251,7 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
           <Italic className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span aria-hidden="true" className="w-px h-5 bg-[#D8C6A5] mx-1" />
+        <span aria-hidden="true" className="w-px h-5 bg-[#E0CCE3] mx-1" />
 
         <ToolbarBtn label="Lista com marcadores" onClick={() => exec('insertUnorderedList')}>
           <List className="w-4 h-4" />
@@ -263,7 +263,7 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
           <Quote className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span aria-hidden="true" className="w-px h-5 bg-[#D8C6A5] mx-1" />
+        <span aria-hidden="true" className="w-px h-5 bg-[#E0CCE3] mx-1" />
 
         <ToolbarBtn label="Inserir link" onClick={openLinkModal}>
           <Link2 className="w-4 h-4" />
@@ -277,36 +277,36 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
       </div>
 
       {linkDialog && (
-        <div className="p-4 bg-[#F5F1E8] border-b border-[#D8C6A5]/70 space-y-3">
+        <div className="p-4 bg-[#FFF9EF] border-b border-[#E0CCE3] space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               type="text"
               value={linkText}
               onChange={(e) => setLinkText(e.target.value)}
               placeholder="Texto do link"
-              className="rounded-[4px] border border-[#D8C6A5] bg-white px-3 py-2 text-sm"
+              className="rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#303033] focus:border-[#54205F] focus:outline-none"
             />
             <input
               type="url"
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               placeholder="https://..."
-              className="rounded-[4px] border border-[#D8C6A5] bg-white px-3 py-2 text-sm"
+              className="rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#303033] focus:border-[#54205F] focus:outline-none"
             />
           </div>
-          {toolError && <p className="text-xs text-[#8F2D2D]">{toolError}</p>}
+          {toolError && <p className="text-xs text-[#6E1D45]">{toolError}</p>}
           <div className="flex gap-2">
             <button
               type="button"
               onClick={insertLink}
-              className="px-4 py-1.5 text-xs font-medium rounded-[4px] bg-[#234C38] text-[#F5F1E8]"
+              className="px-4 py-1.5 text-xs font-medium rounded-[4px] bg-[#54205F] text-[#FFFFFF] hover:bg-[#41174A]"
             >
               Inserir link
             </button>
             <button
               type="button"
               onClick={() => setLinkDialog(false)}
-              className="px-4 py-1.5 text-xs rounded-[4px] border border-[#D8C6A5] bg-white"
+              className="px-4 py-1.5 text-xs rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] text-[#303033] hover:bg-[#F0E2F1]"
             >
               Cancelar
             </button>
@@ -315,7 +315,7 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
       )}
 
       {imageDialog && (
-        <div className="p-4 bg-[#F5F1E8] border-b border-[#D8C6A5]/70 space-y-3">
+        <div className="p-4 bg-[#FFF9EF] border-b border-[#E0CCE3] space-y-3">
           <div className="flex flex-wrap items-center gap-3">
             <input
               ref={fileInputRef}
@@ -331,7 +331,7 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-[4px] border border-[#234C38] text-[#234C38] bg-white hover:bg-[#EBE4D6]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-[4px] border border-[#78A928] text-[#557A19] bg-[#FFFFFF] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
             >
               <Upload className="w-3.5 h-3.5" />
               {uploading ? 'Enviando...' : 'Enviar do computador'}
@@ -341,7 +341,7 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
               placeholder="ou cole o endereço da imagem (/uploads/... ou https://...)"
-              className="flex-1 min-w-[200px] rounded-[4px] border border-[#D8C6A5] bg-white px-3 py-2 text-sm"
+              className="flex-1 min-w-[200px] rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#303033] focus:border-[#54205F] focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -350,29 +350,29 @@ export function RichTextEditor({ value, onChange, token }: RichTextEditorProps) 
               value={imageAlt}
               onChange={(e) => setImageAlt(e.target.value)}
               placeholder="Texto alternativo (acessibilidade/SEO)"
-              className="rounded-[4px] border border-[#D8C6A5] bg-white px-3 py-2 text-sm"
+              className="rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#303033] focus:border-[#54205F] focus:outline-none"
             />
             <input
               type="text"
               value={imageCaption}
               onChange={(e) => setImageCaption(e.target.value)}
               placeholder="Legenda opcional"
-              className="rounded-[4px] border border-[#D8C6A5] bg-white px-3 py-2 text-sm"
+              className="rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#303033] focus:border-[#54205F] focus:outline-none"
             />
           </div>
-          {toolError && <p className="text-xs text-[#8F2D2D]">{toolError}</p>}
+          {toolError && <p className="text-xs text-[#6E1D45]">{toolError}</p>}
           <div className="flex gap-2">
             <button
               type="button"
               onClick={insertImage}
-              className="px-4 py-1.5 text-xs font-medium rounded-[4px] bg-[#234C38] text-[#F5F1E8]"
+              className="px-4 py-1.5 text-xs font-medium rounded-[4px] bg-[#54205F] text-[#FFFFFF] hover:bg-[#41174A]"
             >
               Inserir imagem
             </button>
             <button
               type="button"
               onClick={() => setImageDialog(false)}
-              className="px-4 py-1.5 text-xs rounded-[4px] border border-[#D8C6A5] bg-white"
+              className="px-4 py-1.5 text-xs rounded-[4px] border border-[#E0CCE3] bg-[#FFFFFF] text-[#303033] hover:bg-[#F0E2F1]"
             >
               Cancelar
             </button>

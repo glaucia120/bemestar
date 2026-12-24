@@ -16,31 +16,31 @@ export function PrivacyPage({ settings }: LegalProps) {
   });
 
   return (
-    <div className="bg-[#F5F1E8] py-16 lg:py-24">
+    <div className="bg-[#FFF9EF] py-16 lg:py-24">
       <div className="mx-auto max-w-[740px] px-5 sm:px-8">
-        <h1 className="font-serif text-[clamp(2rem,3.5vw,2.8rem)] font-medium text-[#1F2D26]">
+        <h1 className="font-serif text-[clamp(2rem,3.5vw,2.8rem)] font-medium text-[#54205F]">
           Política de Privacidade
         </h1>
-        <div className="mt-8 space-y-6 font-sans text-base leading-[1.82] text-[#3F4D46]">
+        <div className="mt-8 space-y-6 font-sans text-base leading-[1.82] text-[#303033]">
           <p>
             Este site respeita a privacidade de seus visitantes e adota medidas técnicas para
             proteger as informações enviadas voluntariamente por meio do formulário de contato.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             1. Informações coletadas
           </h2>
           <p>
             Apenas os dados preenchidos voluntariamente no formulário de contato (nome, e-mail,
             assunto e mensagem) são registrados para viabilizar o atendimento e retorno.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             2. Uso das informações
           </h2>
           <p>
             As informações recebidas são utilizadas exclusivamente para responder às mensagens
             dos leitores, sem comercialização ou compartilhamento indevido com terceiros.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             3. Links externos
           </h2>
           <p>
@@ -48,7 +48,7 @@ export function PrivacyPage({ settings }: LegalProps) {
             como Amazon e Google Play Livros. Cada plataforma possui suas próprias políticas de
             privacidade e termos de uso.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             4. Seus direitos
           </h2>
           <p>
@@ -70,24 +70,24 @@ export function TermsPage({ settings }: LegalProps) {
   });
 
   return (
-    <div className="bg-[#F5F1E8] py-16 lg:py-24">
+    <div className="bg-[#FFF9EF] py-16 lg:py-24">
       <div className="mx-auto max-w-[740px] px-5 sm:px-8">
-        <h1 className="font-serif text-[clamp(2rem,3.5vw,2.8rem)] font-medium text-[#1F2D26]">
+        <h1 className="font-serif text-[clamp(2rem,3.5vw,2.8rem)] font-medium text-[#54205F]">
           Termos de Uso
         </h1>
-        <div className="mt-8 space-y-6 font-sans text-base leading-[1.82] text-[#3F4D46]">
+        <div className="mt-8 space-y-6 font-sans text-base leading-[1.82] text-[#303033]">
           <p>
             O conteúdo disponibilizado neste site tem caráter informativo, reflexivo e editorial,
             com o objetivo de apresentar os livros e artigos da autora Glaucia Freitas.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             1. Propriedade intelectual
           </h2>
           <p>
             Todos os textos, títulos, descrições e materiais publicados pertencem à autora ou
             aos seus respectivos titulares, sendo vedada a reprodução integral sem autorização.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             2. Caráter informativo
           </h2>
           <p>
@@ -95,7 +95,7 @@ export function TermsPage({ settings }: LegalProps) {
             substituem avaliação, diagnóstico ou acompanhamento por profissionais de saúde
             habilitados.
           </p>
-          <h2 className="font-serif text-xl font-medium text-[#1F2D26] pt-2">
+          <h2 className="font-serif text-xl font-medium text-[#54205F] pt-2">
             3. Aquisição de livros
           </h2>
           <p>
@@ -118,14 +118,16 @@ export function NotFoundPage({ settings, onNavigate }: LegalProps) {
   });
 
   return (
-    <div className="bg-[#F5F1E8] py-24 lg:py-32">
+    <div className="bg-[#FFF9EF] py-24 lg:py-32">
       <div className="mx-auto max-w-[600px] px-5 sm:px-8 text-center">
-        <p className="font-sans text-sm tracking-[0.18em] text-[#68716B] tabular-nums">404</p>
-        <h1 className="mt-3 font-serif text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.15] text-[#1F2D26]">
+        <p className="font-sans text-sm tracking-[0.18em] text-[#557A19] font-medium tabular-nums">
+          404
+        </p>
+        <h1 className="mt-3 font-serif text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.15] text-[#54205F]">
           Página não encontrada
         </h1>
         <BotanicalDivider className="my-7" />
-        <p className="font-sans text-base leading-[1.75] text-[#4A5850]">
+        <p className="font-sans text-base leading-[1.75] text-[#303033]">
           O endereço que você tentou acessar pode ter sido movido ou não existe mais.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -135,7 +137,7 @@ export function NotFoundPage({ settings, onNavigate }: LegalProps) {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="inline-flex items-center justify-center rounded-[4px] bg-[#234C38] px-6 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+            className="inline-flex items-center justify-center rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
           >
             Voltar ao início
           </a>
@@ -145,7 +147,7 @@ export function NotFoundPage({ settings, onNavigate }: LegalProps) {
               e.preventDefault();
               onNavigate('/livros');
             }}
-            className="inline-flex items-center justify-center rounded-[4px] border border-[#234C38] px-6 py-3 text-sm font-medium text-[#234C38] hover:bg-[#234C38] hover:text-[#F5F1E8] transition-colors"
+            className="inline-flex items-center justify-center rounded-[4px] border border-[#78A928] px-6 py-3 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
           >
             Ver livros
           </a>

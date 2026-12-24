@@ -27,6 +27,7 @@ import {
   type SiteSettings,
 } from '../../shared/types.ts';
 import { BookCover } from '../components/BookCover.tsx';
+import { BrandLogo } from '../components/BrandLogo.tsx';
 import { RichTextEditor } from '../components/RichTextEditor.tsx';
 import { api } from '../lib/api.ts';
 import { usePageSeo } from '../lib/seo.ts';
@@ -409,23 +410,23 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
   // Unauthenticated gate
   if (!token || !user) {
     return (
-      <div className="min-h-screen bg-[#F5F1E8] flex flex-col items-center justify-center px-5 py-16">
-        <div className="w-full max-w-md bg-white border border-[#D8C6A5]/70 rounded-[6px] p-8 sm:p-10">
-          <p className="font-serif text-2xl font-medium text-[#1F2D26] text-center">
-            Glaucia Freitas
-          </p>
-          <p className="mt-1 text-center text-xs text-[#68716B]">
+      <div className="min-h-screen bg-[#FFF9EF] flex flex-col items-center justify-center px-5 py-16">
+        <div className="w-full max-w-md bg-white border border-[#E0CCE3]/70 rounded-[6px] p-8 sm:p-10">
+          <div className="flex justify-center">
+            <BrandLogo />
+          </div>
+          <p className="mt-3 text-center text-xs text-[#5E5C63]">
             {authStatus.needsSetup
               ? 'Configuração inicial do painel editorial'
               : 'Acesso restrito ao painel editorial'}
           </p>
 
           {authStatus.loading ? (
-            <p className="mt-8 text-center text-sm text-[#68716B]">Verificando acesso...</p>
+            <p className="mt-8 text-center text-sm text-[#5E5C63]">Verificando acesso...</p>
           ) : (
             <form onSubmit={handleAuthSubmit} className="mt-8 space-y-4">
               {authStatus.needsSetup && (
-                <p className="text-xs leading-relaxed text-[#4A5850] bg-[#F5F1E8] p-3.5 rounded-[4px] border border-[#D8C6A5]/60">
+                <p className="text-xs leading-relaxed text-[#303033] bg-[#FFF9EF] p-3.5 rounded-[4px] border border-[#E0CCE3]/60">
                   Defina o e-mail e a senha do administrador principal. Após este primeiro
                   cadastro, o formulário será bloqueado automaticamente.
                 </p>
@@ -442,7 +443,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     required
                     value={authName}
                     onChange={(e) => setAuthName(e.target.value)}
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2.5 text-sm focus:border-[#234C38] focus:outline-none"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2.5 text-sm focus:border-[#54205F] focus:outline-none"
                   />
                 </div>
               )}
@@ -459,7 +460,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     autoComplete="email"
                     value={authEmail}
                     onChange={(e) => setAuthEmail(e.target.value)}
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2.5 text-sm focus:border-[#234C38] focus:outline-none"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2.5 text-sm focus:border-[#54205F] focus:outline-none"
                   />
                 </div>
               )}
@@ -476,12 +477,12 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   autoComplete={authStatus.needsSetup ? 'new-password' : 'current-password'}
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2.5 text-sm focus:border-[#234C38] focus:outline-none"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2.5 text-sm focus:border-[#54205F] focus:outline-none"
                 />
               </div>
 
               {authError && (
-                <p role="alert" className="text-sm text-[#8F2D2D]">
+                <p role="alert" className="text-sm text-[#6E1D45]">
                   {authError}
                 </p>
               )}
@@ -489,7 +490,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               <button
                 type="submit"
                 disabled={authSubmitting}
-                className="w-full rounded-[4px] bg-[#234C38] px-5 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] disabled:opacity-60 transition-colors"
+                className="w-full rounded-[4px] bg-[#54205F] px-5 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] disabled:opacity-60 transition-colors"
               >
                 {authSubmitting
                   ? 'Aguarde...'
@@ -500,14 +501,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             </form>
           )}
 
-          <div className="mt-7 pt-5 border-t border-[#EBE4D6] text-center">
+          <div className="mt-7 pt-5 border-t border-[#F0E2F1] text-center">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="text-xs text-[#68716B] hover:text-[#234C38]"
+              className="text-xs text-[#5E5C63] hover:text-[#54205F]"
             >
               Voltar para o site público
             </a>
@@ -518,9 +519,9 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F1E8] text-[#1F2D26] flex flex-col">
+    <div className="min-h-screen bg-[#FFF9EF] text-[#303033] flex flex-col">
       {/* Admin Top Header */}
-      <header className="sticky top-0 z-30 bg-[#1E3B2D] text-[#F5F1E8] border-b border-[#234C38]">
+      <header className="sticky top-0 z-30 bg-[#3B1543] text-[#FFF9EF] border-b-2 border-[#78A928]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6 min-w-0">
             <span className="font-serif text-lg font-medium whitespace-nowrap shrink-0">
@@ -532,18 +533,18 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#D8C6A5] hover:text-white whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#F0E2F1] hover:text-[#FFFFFF] whitespace-nowrap shrink-0"
             >
               Ver site
             </a>
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden md:inline text-xs text-[#D7DFD9]">{user.email}</span>
+            <span className="hidden md:inline text-xs text-[#F0E2F1]">{user.email}</span>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#F5F1E8]/30 px-3 py-1.5 text-xs font-medium hover:bg-[#F5F1E8]/10 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#FFF9EF]/30 px-3 py-1.5 text-xs font-medium hover:bg-[#FFF9EF]/10 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               Sair
@@ -558,8 +559,8 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
           role="status"
           className={`fixed bottom-5 right-5 z-50 rounded-[4px] px-4 py-3 text-sm font-medium shadow-lg ${
             toast.type === 'ok'
-              ? 'bg-[#234C38] text-[#F5F1E8]'
-              : 'bg-[#7A2727] text-white'
+              ? 'bg-[#54205F] text-[#FFFFFF]'
+              : 'bg-[#6E1D45] text-white'
           }`}
         >
           {toast.text}
@@ -568,7 +569,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
 
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 py-8 flex-1">
         {/* Navigation tabs */}
-        <nav aria-label="Seções do painel" className="flex flex-wrap gap-2 pb-6 border-b border-[#D8C6A5]/70 mb-8">
+        <nav aria-label="Seções do painel" className="flex flex-wrap gap-2 pb-6 border-b border-[#E0CCE3]/70 mb-8">
           {(
             [
               { id: 'dashboard', label: 'Resumo', icon: BookOpen },
@@ -592,8 +593,8 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               }}
               className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-[4px] transition-colors whitespace-nowrap shrink-0 ${
                 tab === id
-                  ? 'bg-[#234C38] text-[#F5F1E8] font-medium'
-                  : 'bg-white border border-[#D8C6A5]/65 text-[#3F4D46] hover:bg-[#EBE4D6]'
+                  ? 'bg-[#54205F] text-[#FFFFFF] font-medium'
+                  : 'bg-white border border-[#E0CCE3]/65 text-[#303033] hover:bg-[#F0E2F1]'
               }`}
             >
               <Icon className="w-4 h-4" aria-hidden="true" />
@@ -606,10 +607,10 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
         {tab === 'dashboard' && stats && (
           <div className="space-y-8">
             <div>
-              <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">
+              <h1 className="font-serif text-3xl font-medium text-[#54205F]">
                 Visão geral
               </h1>
-              <p className="mt-1 text-sm text-[#68716B]">
+              <p className="mt-1 text-sm text-[#5E5C63]">
                 Gerencie livros, artigos, links comerciais e informações institucionais.
               </p>
             </div>
@@ -624,10 +625,10 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5"
+                  className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5"
                 >
-                  <p className="text-xs text-[#68716B]">{card.label}</p>
-                  <p className="mt-2 font-serif text-3xl font-medium text-[#1F2D26] tabular-nums">
+                  <p className="text-xs text-[#5E5C63]">{card.label}</p>
+                  <p className="mt-2 font-serif text-3xl font-medium text-[#54205F] tabular-nums">
                     {card.value}
                   </p>
                 </div>
@@ -641,7 +642,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   setTab('articles');
                   openNewArticle();
                 }}
-                className="inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A]"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A]"
               >
                 <Plus className="w-4 h-4" />
                 Novo artigo
@@ -649,7 +650,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               <button
                 type="button"
                 onClick={() => setTab('books')}
-                className="inline-flex items-center gap-2 rounded-[4px] border border-[#234C38] px-5 py-2.5 text-sm font-medium text-[#234C38] bg-white hover:bg-[#EBE4D6]"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-[#78A928] px-5 py-2.5 text-sm font-medium text-[#557A19] bg-white hover:bg-[#78A928] hover:text-white transition-colors"
               >
                 Editar links de compra dos livros
               </button>
@@ -661,20 +662,20 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
         {tab === 'articles' && !editingArticle && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">Artigos</h1>
+              <h1 className="font-serif text-3xl font-medium text-[#54205F]">Artigos</h1>
               <button
                 type="button"
                 onClick={openNewArticle}
-                className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#234C38] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A]"
+                className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A]"
               >
                 <Plus className="w-4 h-4" />
                 Novo artigo
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 bg-white border border-[#D8C6A5]/65 rounded-[6px] p-4">
-              <div className="md:col-span-5 flex items-center border border-[#D8C6A5] rounded-[4px] px-3">
-                <Search className="w-4 h-4 text-[#68716B] shrink-0" />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 bg-white border border-[#E0CCE3]/65 rounded-[6px] p-4">
+              <div className="md:col-span-5 flex items-center border border-[#E0CCE3] rounded-[4px] px-3">
+                <Search className="w-4 h-4 text-[#5E5C63] shrink-0" />
                 <input
                   type="search"
                   value={artSearch}
@@ -690,7 +691,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                 value={artStatusFilter}
                 onChange={(e) => setArtStatusFilter(e.target.value)}
                 aria-label="Filtrar por status"
-                className="md:col-span-3 rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm bg-white"
+                className="md:col-span-3 rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm bg-white"
               >
                 <option value="">Todos os status</option>
                 <option value="published">Publicados</option>
@@ -701,7 +702,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                 value={artCatFilter}
                 onChange={(e) => setArtCatFilter(e.target.value)}
                 aria-label="Filtrar por categoria"
-                className="md:col-span-4 rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm bg-white"
+                className="md:col-span-4 rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm bg-white"
               >
                 <option value="">Todas as categorias</option>
                 {categories.map((c) => (
@@ -712,9 +713,9 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               </select>
             </div>
 
-            <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] overflow-x-auto">
+            <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#D8C6A5]/65 bg-[#F5F1E8]/60 text-xs text-[#68716B]">
+                <thead className="border-b border-[#E0CCE3]/65 bg-[#FFF9EF]/60 text-xs text-[#5E5C63]">
                   <tr>
                     <th className="py-3.5 px-5 font-medium">Título</th>
                     <th className="py-3.5 px-4 font-medium">Categoria</th>
@@ -723,20 +724,20 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     <th className="py-3.5 px-5 font-medium text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EBE4D6]">
+                <tbody className="divide-y divide-[#F0E2F1]">
                   {articles.map((art) => (
-                    <tr key={art.id} className="hover:bg-[#F5F1E8]/40">
+                    <tr key={art.id} className="hover:bg-[#FFF9EF]/40">
                       <td className="py-4 px-5">
-                        <p className="font-medium text-[#1F2D26]">{art.title}</p>
-                        <p className="text-xs text-[#68716B] mt-0.5">/artigos/{art.slug}</p>
+                        <p className="font-medium text-[#54205F]">{art.title}</p>
+                        <p className="text-xs text-[#5E5C63] mt-0.5">/artigos/{art.slug}</p>
                       </td>
-                      <td className="py-4 px-4 text-[#4A5850]">
+                      <td className="py-4 px-4 text-[#303033]">
                         {categories.find((c) => c.id === art.category_id)?.name || '—'}
                       </td>
-                      <td className="py-4 px-4 text-[#3F4D46]">
+                      <td className="py-4 px-4 text-[#303033]">
                         {STATUS_LABELS[art.status]}
                       </td>
-                      <td className="py-4 px-4 text-[#68716B] tabular-nums whitespace-nowrap">
+                      <td className="py-4 px-4 text-[#5E5C63] tabular-nums whitespace-nowrap">
                         {formatDatePtBr(art.published_at || art.updated_at)}
                       </td>
                       <td className="py-4 px-5 text-right whitespace-nowrap">
@@ -745,14 +746,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             <button
                               type="button"
                               onClick={() => void deleteArticle(art.id)}
-                              className="text-[#8F2D2D] font-medium hover:underline"
+                              className="text-[#6E1D45] font-medium hover:underline"
                             >
                               Confirmar
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteArticleId(null)}
-                              className="text-[#68716B] hover:underline"
+                              className="text-[#5E5C63] hover:underline"
                             >
                               Cancelar
                             </button>
@@ -762,7 +763,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             <button
                               type="button"
                               onClick={() => openEditArticle(art)}
-                              className="text-sm font-medium text-[#234C38] hover:underline"
+                              className="text-sm font-medium text-[#54205F] hover:underline"
                             >
                               Editar
                             </button>
@@ -770,7 +771,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                               type="button"
                               aria-label={`Excluir ${art.title}`}
                               onClick={() => setConfirmDeleteArticleId(art.id)}
-                              className="text-[#68716B] hover:text-[#8F2D2D]"
+                              className="text-[#5E5C63] hover:text-[#6E1D45]"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -781,7 +782,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   ))}
                   {articles.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-[#68716B]">
+                      <td colSpan={5} className="py-10 text-center text-[#5E5C63]">
                         Nenhum artigo encontrado.
                       </td>
                     </tr>
@@ -799,7 +800,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               <button
                 type="button"
                 onClick={() => setEditingArticle(null)}
-                className="inline-flex items-center gap-2 text-sm text-[#55615B] hover:text-[#234C38]"
+                className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Voltar para artigos
@@ -809,7 +810,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                 <button
                   type="button"
                   onClick={() => setArticlePreview((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D8C6A5] bg-white px-4 py-2 text-sm text-[#2B3831] hover:bg-[#EBE4D6]"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#E0CCE3] bg-white px-4 py-2 text-sm text-[#303033] hover:bg-[#F0E2F1]"
                 >
                   <Eye className="w-4 h-4" />
                   {articlePreview ? 'Voltar ao editor' : 'Pré-visualizar'}
@@ -818,7 +819,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   type="button"
                   disabled={saving}
                   onClick={() => void saveArticle('draft')}
-                  className="rounded-[4px] border border-[#234C38] bg-white px-4 py-2 text-sm font-medium text-[#234C38] hover:bg-[#EBE4D6]"
+                  className="rounded-[4px] border border-[#78A928] bg-white px-4 py-2 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-white transition-colors"
                 >
                   Salvar rascunho
                 </button>
@@ -830,7 +831,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       editingArticle.status === 'scheduled' ? 'scheduled' : 'published'
                     )
                   }
-                  className="rounded-[4px] bg-[#234C38] px-5 py-2 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] disabled:opacity-60"
+                  className="rounded-[4px] bg-[#54205F] px-5 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] disabled:opacity-60"
                 >
                   {editingArticle.status === 'scheduled'
                     ? 'Salvar agendamento'
@@ -840,13 +841,13 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             </div>
 
             {articlePreview ? (
-              <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-8 sm:p-12 max-w-3xl mx-auto">
-                <p className="text-xs text-[#68716B]">Pré-visualização</p>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#1F2D26]">
+              <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-8 sm:p-12 max-w-3xl mx-auto">
+                <p className="text-xs text-[#5E5C63]">Pré-visualização</p>
+                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#54205F]">
                   {editingArticle.title || 'Sem título'}
                 </h2>
                 {editingArticle.subtitle && (
-                  <p className="mt-3 font-serif italic text-xl text-[#43534B]">
+                  <p className="mt-3 font-serif italic text-xl text-[#5E5C63]">
                     {editingArticle.subtitle}
                   </p>
                 )}
@@ -867,7 +868,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
                 <div className="lg:col-span-8 space-y-5">
-                  <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-6 space-y-4">
+                  <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-6 space-y-4">
                     <div>
                       <label className="block text-sm font-medium mb-1">Título</label>
                       <input
@@ -882,7 +883,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             slug: prev?.id ? prev.slug : slugifyPtBr(title),
                           }));
                         }}
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-4 py-2.5 text-base font-serif focus:border-[#234C38] focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-4 py-2.5 text-base font-serif focus:border-[#54205F] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -895,7 +896,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         onChange={(e) =>
                           setEditingArticle((prev) => ({ ...prev, subtitle: e.target.value }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-4 py-2 text-sm focus:border-[#234C38] focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-4 py-2 text-sm focus:border-[#54205F] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -906,7 +907,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         onChange={(e) =>
                           setEditingArticle((prev) => ({ ...prev, excerpt: e.target.value }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-4 py-2 text-sm focus:border-[#234C38] focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-4 py-2 text-sm focus:border-[#54205F] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -924,10 +925,10 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                 </div>
 
                 <div className="lg:col-span-4 space-y-5">
-                  <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5 space-y-4">
+                  <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5 space-y-4">
                     <h2 className="font-serif text-lg font-medium">Publicação</h2>
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Status
                       </label>
                       <select
@@ -938,7 +939,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             status: e.target.value as ArticleStatus,
                           }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm bg-white"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm bg-white"
                       >
                         <option value="draft">Rascunho</option>
                         <option value="published">Publicado</option>
@@ -947,7 +948,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     </div>
                     {editingArticle.status === 'scheduled' && (
                       <div>
-                        <label className="block text-xs font-medium text-[#55615B] mb-1">
+                        <label className="block text-xs font-medium text-[#303033] mb-1">
                           Data e hora de publicação
                         </label>
                         <input
@@ -961,12 +962,12 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                                 : null,
                             }))
                           }
-                          className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm"
+                          className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm"
                         />
                       </div>
                     )}
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Categoria
                       </label>
                       <select
@@ -977,7 +978,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             category_id: e.target.value,
                           }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm bg-white"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm bg-white"
                       >
                         {categories.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -987,7 +988,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Slug (URL)
                       </label>
                       <input
@@ -996,12 +997,12 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         onChange={(e) =>
                           setEditingArticle((prev) => ({ ...prev, slug: e.target.value }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-sm"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-sm"
                       />
                     </div>
                   </div>
 
-                  <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5 space-y-3">
+                  <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5 space-y-3">
                     <h2 className="font-serif text-lg font-medium">Imagem de destaque</h2>
                     {editingArticle.featured_image_url && (
                       <img
@@ -1020,9 +1021,9 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         }))
                       }
                       placeholder="/uploads/... ou https://..."
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
-                    <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#234C38] px-3 py-2 text-xs font-medium text-[#234C38] hover:bg-[#EBE4D6]">
+                    <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#78A928] px-3 py-2 text-xs font-medium text-[#557A19] hover:bg-[#78A928] hover:text-white transition-colors">
                       <Upload className="w-3.5 h-3.5" />
                       Enviar imagem (máx. 5 MB)
                       <input
@@ -1044,10 +1045,10 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     </label>
                   </div>
 
-                  <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5 space-y-3">
+                  <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5 space-y-3">
                     <h2 className="font-serif text-lg font-medium">SEO</h2>
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Título SEO
                       </label>
                       <input
@@ -1056,11 +1057,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         onChange={(e) =>
                           setEditingArticle((prev) => ({ ...prev, seo_title: e.target.value }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Descrição SEO
                       </label>
                       <textarea
@@ -1072,18 +1073,18 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             seo_description: e.target.value,
                           }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#55615B] mb-1">
+                      <label className="block text-xs font-medium text-[#303033] mb-1">
                         Palavras-chave (separadas por vírgula)
                       </label>
                       <input
                         type="text"
                         value={articleKeywordsText}
                         onChange={(e) => setArticleKeywordsText(e.target.value)}
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                       />
                     </div>
                   </div>
@@ -1098,15 +1099,15 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">Livros</h1>
-                <p className="mt-1 text-sm text-[#68716B]">
+                <h1 className="font-serif text-3xl font-medium text-[#54205F]">Livros</h1>
+                <p className="mt-1 text-sm text-[#5E5C63]">
                   Edite capas, descrições e configure os links da Amazon e Google Play Livros.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={openNewBook}
-                className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#234C38] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A]"
+                className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A]"
               >
                 <Plus className="w-4 h-4" />
                 Adicionar livro
@@ -1117,29 +1118,29 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               {books.map((book) => (
                 <div
                   key={book.id}
-                  className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5 flex flex-col"
+                  className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5 flex flex-col"
                 >
                   <div className="max-w-[180px] mx-auto w-full">
                     <BookCover book={book} size="small" />
                   </div>
                   <div className="mt-5 flex-1">
-                    <p className="text-xs text-[#68716B]">
+                    <p className="text-xs text-[#5E5C63]">
                       {book.status === 'published' ? 'Publicado' : 'Rascunho'} · Ordem{' '}
                       <span className="tabular-nums">{book.display_order}</span>
                     </p>
-                    <h2 className="mt-1 font-serif text-lg font-medium text-[#1F2D26]">
+                    <h2 className="mt-1 font-serif text-lg font-medium text-[#54205F]">
                       {book.title}
                     </h2>
-                    <p className="mt-2 text-xs text-[#55615B]">
+                    <p className="mt-2 text-xs text-[#303033]">
                       Amazon: {book.amazon_url ? 'Configurado' : 'Vazio'} · Google Play:{' '}
                       {book.google_play_url ? 'Configurado' : 'Vazio'}
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#EBE4D6] flex items-center justify-between">
+                  <div className="mt-5 pt-4 border-t border-[#F0E2F1] flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => openEditBook(book)}
-                      className="text-sm font-medium text-[#234C38] hover:underline"
+                      className="text-sm font-medium text-[#54205F] hover:underline"
                     >
                       Editar livro
                     </button>
@@ -1148,14 +1149,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         <button
                           type="button"
                           onClick={() => void deleteBook(book.id)}
-                          className="text-[#8F2D2D] font-medium"
+                          className="text-[#6E1D45] font-medium"
                         >
                           Confirmar
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteBookId(null)}
-                          className="text-[#68716B]"
+                          className="text-[#5E5C63]"
                         >
                           Cancelar
                         </button>
@@ -1165,7 +1166,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         type="button"
                         aria-label={`Excluir ${book.title}`}
                         onClick={() => setConfirmDeleteBookId(book.id)}
-                        className="text-[#68716B] hover:text-[#8F2D2D]"
+                        className="text-[#5E5C63] hover:text-[#6E1D45]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1184,7 +1185,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               <button
                 type="button"
                 onClick={() => setEditingBook(null)}
-                className="inline-flex items-center gap-2 text-sm text-[#55615B] hover:text-[#234C38]"
+                className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Voltar para livros
@@ -1192,14 +1193,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-[4px] bg-[#234C38] px-6 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] disabled:opacity-60"
+                className="rounded-[4px] bg-[#54205F] px-6 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] disabled:opacity-60"
               >
                 {saving ? 'Salvando...' : 'Salvar livro'}
               </button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-              <div className="lg:col-span-8 bg-white border border-[#D8C6A5]/65 rounded-[6px] p-6 space-y-4">
+              <div className="lg:col-span-8 bg-white border border-[#E0CCE3]/65 rounded-[6px] p-6 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1">Título</label>
@@ -1214,7 +1215,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                           slug: p?.id ? p.slug : slugifyPtBr(e.target.value),
                         }))
                       }
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -1225,7 +1226,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       onChange={(e) =>
                         setEditingBook((p) => ({ ...p, category: e.target.value }))
                       }
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -1238,7 +1239,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     onChange={(e) =>
                       setEditingBook((p) => ({ ...p, subtitle: e.target.value }))
                     }
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
 
@@ -1252,7 +1253,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     onChange={(e) =>
                       setEditingBook((p) => ({ ...p, short_description: e.target.value }))
                     }
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
 
@@ -1267,7 +1268,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         commercial_description: e.target.value,
                       }))
                     }
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
 
@@ -1284,11 +1285,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         content_presentation: e.target.value,
                       }))
                     }
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#EBE4D6]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#F0E2F1]">
                   <div>
                     <label className="block text-sm font-medium mb-1">
                       URL de compra — Amazon
@@ -1300,9 +1301,9 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         setEditingBook((p) => ({ ...p, amazon_url: e.target.value }))
                       }
                       placeholder="https://www.amazon.com.br/..."
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                     />
-                    <p className="mt-1 text-xs text-[#68716B]">
+                    <p className="mt-1 text-xs text-[#5E5C63]">
                       Se vazio, o botão fica oculto no site.
                     </p>
                   </div>
@@ -1317,15 +1318,15 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         setEditingBook((p) => ({ ...p, google_play_url: e.target.value }))
                       }
                       placeholder="https://play.google.com/store/books/..."
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                     />
-                    <p className="mt-1 text-xs text-[#68716B]">
+                    <p className="mt-1 text-xs text-[#5E5C63]">
                       Se vazio, o botão fica oculto no site.
                     </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#EBE4D6]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#F0E2F1]">
                   <div>
                     <label className="block text-xs font-medium mb-1">
                       Temas (1 por linha)
@@ -1334,7 +1335,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       rows={5}
                       value={bookThemesText}
                       onChange={(e) => setBookThemesText(e.target.value)}
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -1345,7 +1346,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       rows={5}
                       value={bookAudienceText}
                       onChange={(e) => setBookAudienceText(e.target.value)}
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -1356,14 +1357,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       rows={5}
                       value={bookBenefitsText}
                       onChange={(e) => setBookBenefitsText(e.target.value)}
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 space-y-5">
-                <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-5 space-y-4">
+                <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-5 space-y-4">
                   <h2 className="font-serif text-lg font-medium">Capa e publicação</h2>
                   <div className="max-w-[200px] mx-auto">
                     <BookCover
@@ -1388,10 +1389,10 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         setEditingBook((p) => ({ ...p, cover_url: e.target.value }))
                       }
                       placeholder="/images/books/nome-do-livro.jpg"
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
                   </div>
-                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#234C38] px-3 py-2 text-xs font-medium text-[#234C38] hover:bg-[#EBE4D6]">
+                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#78A928] px-3 py-2 text-xs font-medium text-[#557A19] hover:bg-[#78A928] hover:text-white transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     Enviar capa oficial
                     <input
@@ -1419,7 +1420,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             status: e.target.value as BookStatus,
                           }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-2.5 py-2 text-xs bg-white"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-2.5 py-2 text-xs bg-white"
                       >
                         <option value="published">Publicado</option>
                         <option value="draft">Rascunho</option>
@@ -1437,7 +1438,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             display_order: Number(e.target.value) || 1,
                           }))
                         }
-                        className="w-full rounded-[4px] border border-[#D8C6A5] px-2.5 py-2 text-xs tabular-nums"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] px-2.5 py-2 text-xs tabular-nums"
                       />
                     </div>
                   </div>
@@ -1449,7 +1450,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       onChange={(e) =>
                         setEditingBook((p) => ({ ...p, slug: e.target.value }))
                       }
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3 py-2 text-xs"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -1464,11 +1465,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                           cover_theme: e.target.value as Book['cover_theme'],
                         }))
                       }
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-2.5 py-2 text-xs bg-white"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-2.5 py-2 text-xs bg-white"
                     >
-                      <option value="forest">Verde floresta</option>
-                      <option value="navy">Azul profundo</option>
-                      <option value="sage">Verde natural</option>
+                      <option value="forest">Morado profundo</option>
+                      <option value="navy">Morado escuro</option>
+                      <option value="sage">Verde natureza</option>
                     </select>
                   </div>
                 </div>
@@ -1480,11 +1481,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
         {/* MESSAGES TAB */}
         {tab === 'messages' && (
           <div className="space-y-6">
-            <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">
+            <h1 className="font-serif text-3xl font-medium text-[#54205F]">
               Mensagens recebidas
             </h1>
             {messages.length === 0 ? (
-              <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-10 text-center text-sm text-[#68716B]">
+              <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-10 text-center text-sm text-[#5E5C63]">
                 Nenhuma mensagem recebida pelo formulário de contato ainda.
               </div>
             ) : (
@@ -1493,19 +1494,19 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   <div
                     key={msg.id}
                     className={`bg-white border rounded-[6px] p-6 ${
-                      msg.read ? 'border-[#D8C6A5]/55' : 'border-[#234C38]'
+                      msg.read ? 'border-[#E0CCE3]/55' : 'border-[#54205F]'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs text-[#68716B]">
+                        <p className="text-xs text-[#5E5C63]">
                           {msg.read ? 'Lida' : 'Nova mensagem'} ·{' '}
                           {formatDatePtBr(msg.created_at)}
                         </p>
-                        <h2 className="mt-1 font-serif text-xl font-medium text-[#1F2D26]">
+                        <h2 className="mt-1 font-serif text-xl font-medium text-[#54205F]">
                           {msg.subject}
                         </h2>
-                        <p className="text-sm text-[#4A5850]">
+                        <p className="text-sm text-[#303033]">
                           {msg.name} · {msg.email}
                         </p>
                       </div>
@@ -1516,7 +1517,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             await api.markMessageRead(token, msg.id, !msg.read);
                             await loadAllAdminData(token);
                           }}
-                          className="font-medium text-[#234C38] hover:underline"
+                          className="font-medium text-[#54205F] hover:underline"
                         >
                           {msg.read ? 'Marcar como não lida' : 'Marcar como lida'}
                         </button>
@@ -1526,13 +1527,13 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                             await api.deleteMessage(token, msg.id);
                             await loadAllAdminData(token);
                           }}
-                          className="text-[#8F2D2D] hover:underline"
+                          className="text-[#6E1D45] hover:underline"
                         >
                           Excluir
                         </button>
                       </div>
                     </div>
-                    <p className="mt-4 text-sm leading-relaxed text-[#2F3E37] whitespace-pre-line">
+                    <p className="mt-4 text-sm leading-relaxed text-[#303033] whitespace-pre-line">
                       {msg.message}
                     </p>
                   </div>
@@ -1546,19 +1547,19 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
         {tab === 'settings' && siteSettings && (
           <form onSubmit={saveSettings} className="max-w-3xl space-y-6">
             <div className="flex items-center justify-between gap-4">
-              <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">
+              <h1 className="font-serif text-3xl font-medium text-[#54205F]">
                 Configurações do site
               </h1>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-[4px] bg-[#234C38] px-6 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] disabled:opacity-60"
+                className="rounded-[4px] bg-[#54205F] px-6 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] disabled:opacity-60"
               >
                 {saving ? 'Salvando...' : 'Salvar configurações'}
               </button>
             </div>
 
-            <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-6 space-y-4">
+            <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-6 space-y-4">
               <h2 className="font-serif text-xl font-medium">Identidade e contato</h2>
               <div>
                 <label className="block text-sm font-medium mb-1">Slogan principal</label>
@@ -1568,7 +1569,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   onChange={(e) =>
                     setSiteSettings((s) => (s ? { ...s, slogan: e.target.value } : s))
                   }
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -1583,7 +1584,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       s ? { ...s, institutional_description: e.target.value } : s
                     )
                   }
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1598,7 +1599,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       )
                     }
                     placeholder="contato@seudominio.com.br"
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -1611,7 +1612,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         s ? { ...s, canonical_url: e.target.value } : s
                       )
                     }
-                    className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -1626,9 +1627,9 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         s ? { ...s, author_photo_url: e.target.value } : s
                       )
                     }
-                    className="flex-1 min-w-[220px] rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-xs"
+                    className="flex-1 min-w-[220px] rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-xs"
                   />
-                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#234C38] px-3.5 py-2 text-xs font-medium text-[#234C38] hover:bg-[#EBE4D6]">
+                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-[4px] border border-[#78A928] px-3.5 py-2 text-xs font-medium text-[#557A19] hover:bg-[#78A928] hover:text-white transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     Enviar foto
                     <input
@@ -1651,7 +1652,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               </div>
             </div>
 
-            <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-6 space-y-4">
+            <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-6 space-y-4">
               <h2 className="font-serif text-xl font-medium">Redes sociais</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {(
@@ -1671,14 +1672,14 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                         setSiteSettings((s) => (s ? { ...s, [key]: e.target.value } : s))
                       }
                       placeholder="https://..."
-                      className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                     />
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-6 space-y-4">
+            <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-6 space-y-4">
               <h2 className="font-serif text-xl font-medium">SEO padrão</h2>
               <div>
                 <label className="block text-sm font-medium mb-1">Título padrão</label>
@@ -1690,7 +1691,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       s ? { ...s, seo_default_title: e.target.value } : s
                     )
                   }
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -1703,7 +1704,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       s ? { ...s, seo_default_description: e.target.value } : s
                     )
                   }
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -1718,7 +1719,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       s ? { ...s, default_og_image_url: e.target.value } : s
                     )
                   }
-                  className="w-full rounded-[4px] border border-[#D8C6A5] px-3.5 py-2 text-xs"
+                  className="w-full rounded-[4px] border border-[#E0CCE3] px-3.5 py-2 text-xs"
                 />
               </div>
             </div>

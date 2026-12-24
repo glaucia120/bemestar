@@ -53,43 +53,43 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
   ].filter((item) => isSafeExternalUrl(item.url));
 
   return (
-    <div className="bg-[#F5F1E8] py-16 lg:py-24">
+    <div className="bg-[#FFF9EF] py-16 lg:py-24">
       <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
-        <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-8">
+        <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-8">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-[#234C38]"
+            className="hover:text-[#54205F]"
           >
             Início
           </a>
-          <span className="mx-2" aria-hidden="true">
+          <span className="mx-2 text-[#78A928]" aria-hidden="true">
             /
           </span>
-          <span className="text-[#1F2D26]">Contato</span>
+          <span className="text-[#54205F] font-medium">Contato</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.1rem)] font-medium leading-[1.15] text-[#1F2D26]">
+            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.1rem)] font-medium leading-[1.15] text-[#54205F]">
               Contato
             </h1>
-            <p className="mt-5 font-sans text-base leading-[1.8] text-[#3F4D46]">
+            <p className="mt-5 font-sans text-base leading-[1.8] text-[#303033]">
               Envie sua mensagem sobre os livros, leituras, convites ou sugestões de temas
               para os próximos artigos.
             </p>
 
             {settings.contact_email && (
-              <div className="mt-8 pt-6 border-t border-[#D8C6A5]/70 flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#234C38] mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="mt-8 pt-6 border-t border-[#E0CCE3] flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#78A928] mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-[#68716B]">E-mail</p>
+                  <p className="text-xs text-[#5E5C63]">E-mail</p>
                   <a
                     href={`mailto:${settings.contact_email}`}
-                    className="text-sm font-medium text-[#1F2D26] hover:text-[#234C38] underline underline-offset-4 decoration-[#88A77C]"
+                    className="text-sm font-medium text-[#54205F] hover:text-[#41174A] underline underline-offset-4 decoration-[#78A928]"
                   >
                     {settings.contact_email}
                   </a>
@@ -98,8 +98,8 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
             )}
 
             {socialItems.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-[#D8C6A5]/70">
-                <p className="text-xs text-[#68716B] mb-3">Redes sociais</p>
+              <div className="mt-8 pt-6 border-t border-[#E0CCE3]">
+                <p className="text-xs text-[#5E5C63] mb-3">Redes sociais</p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2">
                   {socialItems.map((s) => (
                     <a
@@ -107,7 +107,7 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-[#234C38] hover:underline underline-offset-4"
+                      className="text-sm text-[#54205F] hover:underline underline-offset-4 decoration-[#78A928]"
                     >
                       {s.label}
                     </a>
@@ -118,24 +118,24 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-7 sm:p-10">
+            <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-7 sm:p-10">
               {sent ? (
                 <div className="py-8 text-center">
                   <CheckCircle2
-                    className="w-10 h-10 text-[#234C38] mx-auto mb-4 stroke-[1.5]"
+                    className="w-10 h-10 text-[#78A928] mx-auto mb-4 stroke-[1.5]"
                     aria-hidden="true"
                   />
-                  <h2 className="font-serif text-2xl font-medium text-[#1F2D26]">
+                  <h2 className="font-serif text-2xl font-medium text-[#54205F]">
                     Mensagem enviada
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#55615B] max-w-sm mx-auto">
+                  <p className="mt-3 text-sm leading-relaxed text-[#303033] max-w-sm mx-auto">
                     Obrigada por entrar em contato. Sua mensagem foi recebida e registrada com
                     segurança.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="mt-7 rounded-[4px] border border-[#234C38] px-5 py-2.5 text-sm font-medium text-[#234C38] hover:bg-[#234C38] hover:text-[#F5F1E8] transition-colors"
+                    className="mt-7 rounded-[4px] border border-[#78A928] px-5 py-2.5 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
                   >
                     Enviar outra mensagem
                   </button>
@@ -146,7 +146,7 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                     <div>
                       <label
                         htmlFor="contato-nome"
-                        className="block text-sm font-medium text-[#1F2D26] mb-1.5"
+                        className="block text-sm font-medium text-[#54205F] mb-1.5"
                       >
                         Nome
                       </label>
@@ -156,13 +156,13 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-[4px] border border-[#D8C6A5] bg-[#F5F1E8]/40 px-4 py-2.5 text-sm text-[#1F2D26] focus:border-[#234C38] focus:bg-white focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] bg-[#FFF9EF]/60 px-4 py-2.5 text-sm text-[#303033] focus:border-[#54205F] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contato-email"
-                        className="block text-sm font-medium text-[#1F2D26] mb-1.5"
+                        className="block text-sm font-medium text-[#54205F] mb-1.5"
                       >
                         E-mail
                       </label>
@@ -172,7 +172,7 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-[4px] border border-[#D8C6A5] bg-[#F5F1E8]/40 px-4 py-2.5 text-sm text-[#1F2D26] focus:border-[#234C38] focus:bg-white focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#E0CCE3] bg-[#FFF9EF]/60 px-4 py-2.5 text-sm text-[#303033] focus:border-[#54205F] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -180,7 +180,7 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="contato-assunto"
-                      className="block text-sm font-medium text-[#1F2D26] mb-1.5"
+                      className="block text-sm font-medium text-[#54205F] mb-1.5"
                     >
                       Assunto
                     </label>
@@ -190,14 +190,14 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Ex.: Dúvida sobre um livro"
-                      className="w-full rounded-[4px] border border-[#D8C6A5] bg-[#F5F1E8]/40 px-4 py-2.5 text-sm text-[#1F2D26] placeholder:text-[#68716B]/70 focus:border-[#234C38] focus:bg-white focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] bg-[#FFF9EF]/60 px-4 py-2.5 text-sm text-[#303033] placeholder:text-[#5E5C63]/75 focus:border-[#54205F] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contato-mensagem"
-                      className="block text-sm font-medium text-[#1F2D26] mb-1.5"
+                      className="block text-sm font-medium text-[#54205F] mb-1.5"
                     >
                       Mensagem
                     </label>
@@ -208,12 +208,12 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                       minLength={10}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full rounded-[4px] border border-[#D8C6A5] bg-[#F5F1E8]/40 px-4 py-2.5 text-sm text-[#1F2D26] focus:border-[#234C38] focus:bg-white focus:outline-none resize-y"
+                      className="w-full rounded-[4px] border border-[#E0CCE3] bg-[#FFF9EF]/60 px-4 py-2.5 text-sm text-[#303033] focus:border-[#54205F] focus:bg-[#FFFFFF] focus:outline-none resize-y"
                     />
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-sm text-[#8F2D2D]">
+                    <p role="alert" className="text-sm text-[#6E1D45]">
                       {error}
                     </p>
                   )}
@@ -221,7 +221,7 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center rounded-[4px] bg-[#234C38] px-8 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] disabled:opacity-60 transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center rounded-[4px] bg-[#54205F] px-8 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] disabled:opacity-60 transition-colors"
                   >
                     {submitting ? 'Enviando...' : 'Enviar mensagem'}
                   </button>

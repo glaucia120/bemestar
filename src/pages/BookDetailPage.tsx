@@ -92,7 +92,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-24 text-center text-sm text-[#68716B]">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-24 text-center text-sm text-[#5E5C63]">
         Carregando informações do livro...
       </div>
     );
@@ -101,16 +101,16 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
   if (notFound || !book) {
     return (
       <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-center">
-        <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">
+        <h1 className="font-serif text-3xl font-medium text-[#54205F]">
           Livro não encontrado
         </h1>
-        <p className="mt-4 text-base text-[#55615B]">
+        <p className="mt-4 text-base text-[#303033]">
           A publicação que você procura não está disponível no momento.
         </p>
         <a
           href="/livros"
           onClick={(e) => handleLink(e, '/livros')}
-          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-6 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
         >
           Voltar para o catálogo
         </a>
@@ -122,32 +122,32 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
   const hasGooglePlay = isSafeExternalUrl(book.google_play_url);
 
   return (
-    <div className="bg-[#F5F1E8]">
+    <div className="bg-[#FFF9EF]">
       {/* Breadcrumb + Book Hero */}
-      <section className="py-12 lg:py-20 bg-[#FFFFFF] border-b border-[#D8C6A5]/60">
+      <section className="py-12 lg:py-20 bg-[#FFFFFF] border-b border-[#E0CCE3]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-10">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-10">
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="hover:text-[#234C38] transition-colors"
+              className="hover:text-[#54205F] transition-colors"
             >
               Início
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
             <a
               href="/livros"
               onClick={(e) => handleLink(e, '/livros')}
-              className="hover:text-[#234C38] transition-colors"
+              className="hover:text-[#54205F] transition-colors"
             >
               Livros
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#1F2D26]">{book.title}</span>
+            <span className="text-[#54205F] font-medium">{book.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -158,20 +158,20 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
             </div>
 
             <div className="lg:col-span-7">
-              <p className="font-sans text-xs text-[#68716B] tracking-[0.04em]">
+              <p className="font-sans text-xs text-[#557A19] font-medium tracking-[0.04em]">
                 {book.category}
               </p>
-              <h1 className="mt-3 font-serif text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-[#1F2D26]">
+              <h1 className="mt-3 font-serif text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-[#54205F]">
                 {book.title}
               </h1>
-              <p className="mt-3 font-serif italic text-xl leading-[1.45] text-[#43534B]">
+              <p className="mt-3 font-serif italic text-xl leading-[1.45] text-[#5E5C63]">
                 {book.subtitle}
               </p>
-              <p className="mt-2 font-sans text-sm text-[#68716B]">
+              <p className="mt-2 font-sans text-sm text-[#5E5C63]">
                 Por Glaucia Freitas
               </p>
 
-              <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#2F3E37] max-w-[60ch]">
+              <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#303033] max-w-[60ch]">
                 {book.commercial_description}
               </p>
 
@@ -183,7 +183,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                       href={book.amazon_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-6 py-3.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
                     >
                       Comprar na Amazon
                       <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -194,7 +194,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                       href={book.google_play_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#234C38] px-6 py-3.5 text-sm font-medium text-[#234C38] hover:bg-[#234C38] hover:text-[#F5F1E8] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#78A928] px-6 py-3.5 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
                     >
                       Comprar no Google Play Livros
                       <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -203,13 +203,13 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                 </div>
               )}
 
-              <div className="mt-8 pt-6 border-t border-[#D8C6A5]/60">
+              <div className="mt-8 pt-6 border-t border-[#E0CCE3]">
                 <a
                   href="/livros"
                   onClick={(e) => handleLink(e, '/livros')}
-                  className="inline-flex items-center gap-2 text-sm text-[#55615B] hover:text-[#234C38] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F] transition-colors"
                 >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  <ArrowLeft className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
                   Voltar ao catálogo de livros
                 </a>
               </div>
@@ -219,29 +219,29 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
       </section>
 
       {/* Content Presentation + Themes + Audience + Benefits */}
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 bg-[#FFF9EF]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-7 space-y-12">
             <div>
-              <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#1F2D26]">
+              <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#54205F]">
                 Sobre o conteúdo
               </h2>
-              <p className="mt-4 font-sans text-base leading-[1.85] text-[#3F4D46]">
+              <p className="mt-4 font-sans text-base leading-[1.85] text-[#303033]">
                 {book.content_presentation}
               </p>
             </div>
 
             {book.reading_benefits.length > 0 && (
-              <div className="pt-8 border-t border-[#D8C6A5]/70">
-                <h2 className="font-serif text-2xl font-medium text-[#1F2D26]">
+              <div className="pt-8 border-t border-[#E0CCE3]">
+                <h2 className="font-serif text-2xl font-medium text-[#54205F]">
                   O que a leitura pode proporcionar
                 </h2>
-                <ul className="mt-5 space-y-3.5 font-sans text-base leading-[1.7] text-[#3F4D46]">
+                <ul className="mt-5 space-y-3.5 font-sans text-base leading-[1.7] text-[#303033]">
                   {book.reading_benefits.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#88A77C] shrink-0"
+                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#78A928] shrink-0"
                       />
                       <span>{item}</span>
                     </li>
@@ -253,11 +253,11 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
 
           <aside className="lg:col-span-5 space-y-10">
             {book.themes.length > 0 && (
-              <div className="bg-white border border-[#D8C6A5]/65 rounded-[6px] p-7">
-                <h2 className="font-serif text-xl font-medium text-[#1F2D26]">
+              <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-7">
+                <h2 className="font-serif text-xl font-medium text-[#54205F]">
                   Principais temas
                 </h2>
-                <ul className="mt-4 divide-y divide-[#EBE4D6] text-sm text-[#3F4D46]">
+                <ul className="mt-4 divide-y divide-[#F0E2F1] text-sm text-[#303033]">
                   {book.themes.map((theme, idx) => (
                     <li key={idx} className="py-2.5">
                       {theme}
@@ -268,11 +268,11 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
             )}
 
             {book.target_audience.length > 0 && (
-              <div className="bg-[#EBE4D6]/65 border border-[#D8C6A5]/60 rounded-[6px] p-7">
-                <h2 className="font-serif text-xl font-medium text-[#1F2D26]">
+              <div className="bg-[#F0E2F1] border border-[#E0CCE3] rounded-[6px] p-7">
+                <h2 className="font-serif text-xl font-medium text-[#54205F]">
                   Para quem este livro pode ser interessante
                 </h2>
-                <ul className="mt-4 space-y-3 text-sm leading-[1.7] text-[#3F4D46]">
+                <ul className="mt-4 space-y-3 text-sm leading-[1.7] text-[#303033]">
                   {book.target_audience.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -285,10 +285,10 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
 
       {/* Other Books */}
       {otherBooks.length > 0 && (
-        <section className="py-16 lg:py-24 bg-white border-t border-[#D8C6A5]/60">
+        <section className="py-16 lg:py-24 bg-[#FFFFFF] border-t border-[#E0CCE3]">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <BotanicalDivider className="mb-12" />
-            <h2 className="font-serif text-2xl sm:text-[30px] font-medium text-[#1F2D26] mb-10 text-center">
+            <h2 className="font-serif text-2xl sm:text-[30px] font-medium text-[#54205F] mb-10 text-center">
               Outros livros da autora
             </h2>
 
@@ -306,26 +306,26 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                     <BookCover book={item} size="small" />
                   </a>
                   <div>
-                    <p className="text-xs text-[#68716B]">{item.category}</p>
-                    <h3 className="mt-1 font-serif text-xl font-medium text-[#1F2D26]">
+                    <p className="text-xs text-[#557A19] font-medium">{item.category}</p>
+                    <h3 className="mt-1 font-serif text-xl font-medium text-[#54205F]">
                       <a
                         href={`/livros/${item.slug}`}
                         onClick={(e) => handleLink(e, `/livros/${item.slug}`)}
-                        className="hover:text-[#234C38] transition-colors"
+                        className="hover:text-[#41174A] transition-colors"
                       >
                         {item.title}
                       </a>
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#55615B]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#303033]">
                       {item.subtitle}
                     </p>
                     <a
                       href={`/livros/${item.slug}`}
                       onClick={(e) => handleLink(e, `/livros/${item.slug}`)}
-                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#234C38] hover:text-[#1A3A2A]"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#54205F] hover:text-[#41174A]"
                     >
                       Conheça o livro
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
                     </a>
                   </div>
                 </article>

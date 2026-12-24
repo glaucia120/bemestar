@@ -74,28 +74,28 @@ export function CategoriesPage({
     articles.filter((a) => a.category_id === categoryId).length;
 
   return (
-    <div className="bg-[#F5F1E8] min-h-[70vh]">
-      <section className="py-16 lg:py-24 border-b border-[#D8C6A5]/60">
+    <div className="bg-[#FFF9EF] min-h-[70vh]">
+      <section className="py-16 lg:py-24 bg-[#F0E2F1] border-b border-[#E0CCE3]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-6">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-6">
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="hover:text-[#234C38] transition-colors"
+              className="hover:text-[#54205F] transition-colors"
             >
               Início
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#1F2D26]">Categorias</span>
+            <span className="text-[#54205F] font-medium">Categorias</span>
           </nav>
 
           <div className="max-w-2xl">
-            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.15rem)] font-medium leading-[1.15] text-[#1F2D26]">
+            <h1 className="font-serif text-[clamp(2.1rem,4vw,3.15rem)] font-medium leading-[1.15] text-[#54205F]">
               Categorias de conteúdo
             </h1>
-            <p className="mt-4 font-sans text-base sm:text-lg leading-[1.75] text-[#4A5850]">
+            <p className="mt-4 font-sans text-base sm:text-lg leading-[1.75] text-[#303033]">
               Navegue pelos temas abordados nos artigos e livros de Glaucia Freitas para
               encontrar leituras alinhadas ao momento que você vive.
             </p>
@@ -111,12 +111,12 @@ export function CategoriesPage({
               return (
                 <article
                   key={cat.id}
-                  className="group overflow-hidden rounded-[6px] bg-white border border-[#D8C6A5]/65 flex flex-col"
+                  className="group overflow-hidden rounded-[6px] bg-[#FFFFFF] border border-[#E0CCE3] flex flex-col hover:border-[#78A928] transition-colors"
                 >
                   <a
                     href={`/categorias/${cat.slug}`}
                     onClick={(e) => handleLink(e, `/categorias/${cat.slug}`)}
-                    className="block aspect-[16/10] overflow-hidden bg-[#EBE4D6]"
+                    className="block aspect-[16/10] overflow-hidden bg-[#F0E2F1]"
                   >
                     <SafeImage
                       src={cat.image_url}
@@ -127,29 +127,29 @@ export function CategoriesPage({
                   </a>
 
                   <div className="p-7 flex flex-col flex-1">
-                    <p className="text-xs text-[#68716B] tabular-nums">
+                    <p className="text-xs text-[#557A19] font-medium tabular-nums">
                       {total === 1 ? '1 artigo publicado' : `${total} artigos publicados`}
                     </p>
-                    <h2 className="mt-2 font-serif text-2xl font-medium leading-[1.25] text-[#1F2D26]">
+                    <h2 className="mt-2 font-serif text-2xl font-medium leading-[1.25] text-[#54205F]">
                       <a
                         href={`/categorias/${cat.slug}`}
                         onClick={(e) => handleLink(e, `/categorias/${cat.slug}`)}
-                        className="hover:text-[#234C38] transition-colors"
+                        className="hover:text-[#41174A] transition-colors"
                       >
                         {cat.name}
                       </a>
                     </h2>
-                    <p className="mt-3 font-sans text-sm sm:text-[15px] leading-[1.75] text-[#55615B] flex-1">
+                    <p className="mt-3 font-sans text-sm sm:text-[15px] leading-[1.75] text-[#303033] flex-1">
                       {cat.description}
                     </p>
-                    <div className="mt-6 pt-4 border-t border-[#EBE4D6]">
+                    <div className="mt-6 pt-4 border-t border-[#E0CCE3]">
                       <a
                         href={`/categorias/${cat.slug}`}
                         onClick={(e) => handleLink(e, `/categorias/${cat.slug}`)}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-[#234C38] hover:text-[#1A3A2A] transition-colors"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-[#54205F] hover:text-[#41174A] transition-colors"
                       >
                         Explorar categoria
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
                       </a>
                     </div>
                   </div>

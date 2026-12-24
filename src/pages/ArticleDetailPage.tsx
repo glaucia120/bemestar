@@ -125,7 +125,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[780px] px-5 sm:px-8 py-24 text-center text-sm text-[#68716B]">
+      <div className="mx-auto max-w-[780px] px-5 sm:px-8 py-24 text-center text-sm text-[#5E5C63]">
         Carregando artigo...
       </div>
     );
@@ -134,16 +134,16 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
   if (notFound || !article) {
     return (
       <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-center">
-        <h1 className="font-serif text-3xl font-medium text-[#1F2D26]">
+        <h1 className="font-serif text-3xl font-medium text-[#54205F]">
           Artigo não encontrado
         </h1>
-        <p className="mt-4 text-base text-[#55615B]">
+        <p className="mt-4 text-base text-[#303033]">
           Este conteúdo não está disponível ou ainda não foi publicado.
         </p>
         <a
           href="/artigos"
           onClick={(e) => handleLink(e, '/artigos')}
-          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-6 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
         >
           Ver todos os artigos
         </a>
@@ -153,36 +153,36 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
 
   return (
     <article className="bg-[#FFFFFF]">
-      <header className="bg-[#F5F1E8] pt-12 pb-14 lg:pt-16 lg:pb-18 border-b border-[#D8C6A5]/60">
+      <header className="bg-[#FFF9EF] pt-12 pb-14 lg:pt-16 lg:pb-18 border-b border-[#E0CCE3]">
         <div className="mx-auto max-w-[820px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-8">
-            <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#234C38]">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-8">
+            <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#54205F]">
               Início
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
             <a
               href="/artigos"
               onClick={(e) => handleLink(e, '/artigos')}
-              className="hover:text-[#234C38]"
+              className="hover:text-[#54205F]"
             >
               Artigos
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#1F2D26] line-clamp-1 inline">{article.title}</span>
+            <span className="text-[#54205F] font-medium line-clamp-1 inline">{article.title}</span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#68716B]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5E5C63]">
             {category && (
               <a
                 href={`/categorias/${encodeURIComponent(category.slug)}`}
                 onClick={(e) =>
                   handleLink(e, `/categorias/${encodeURIComponent(category.slug)}`)
                 }
-                className="text-[#234C38] hover:underline"
+                className="text-[#557A19] font-medium hover:underline"
               >
                 {category.name}
               </a>
@@ -199,31 +199,31 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
             <span>{estimateReadingMinutes(article.content)} min de leitura</span>
           </div>
 
-          <h1 className="mt-4 font-serif text-[clamp(2rem,4vw,3.1rem)] font-medium leading-[1.15] text-[#1F2D26]">
+          <h1 className="mt-4 font-serif text-[clamp(2rem,4vw,3.1rem)] font-medium leading-[1.15] text-[#54205F]">
             {article.title}
           </h1>
 
           {article.subtitle && (
-            <p className="mt-4 font-serif italic text-xl leading-[1.5] text-[#43534B]">
+            <p className="mt-4 font-serif italic text-xl leading-[1.5] text-[#5E5C63]">
               {article.subtitle}
             </p>
           )}
 
-          <div className="mt-7 pt-5 border-t border-[#D8C6A5]/65 flex flex-wrap items-center justify-between gap-4 text-sm text-[#55615B]">
+          <div className="mt-7 pt-5 border-t border-[#E0CCE3] flex flex-wrap items-center justify-between gap-4 text-sm text-[#303033]">
             <span>Por {article.author_name || 'Glaucia Freitas'}</span>
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#234C38] hover:text-[#1A3A2A] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#54205F] hover:text-[#41174A] transition-colors"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 text-[#78A928]" aria-hidden="true" />
                   Link copiado
                 </>
               ) : (
                 <>
-                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Share2 className="w-3.5 h-3.5 text-[#78A928]" aria-hidden="true" />
                   Copiar link
                 </>
               )}
@@ -234,7 +234,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
 
       {article.featured_image_url && (
         <div className="mx-auto max-w-[920px] px-5 sm:px-8 pt-12">
-          <div className="overflow-hidden rounded-[6px] bg-[#EBE4D6] aspect-[16/10]">
+          <div className="overflow-hidden rounded-[6px] bg-[#F0E2F1] aspect-[16/10] border border-[#E0CCE3]/60">
             <SafeImage
               src={article.featured_image_url}
               alt={article.title}
@@ -254,28 +254,28 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
         />
 
         {article.keywords.length > 0 && (
-          <p className="mt-12 pt-6 border-t border-[#D8C6A5]/60 text-xs text-[#68716B]">
-            <span className="font-medium text-[#1F2D26]">Temas abordados:</span>{' '}
+          <p className="mt-12 pt-6 border-t border-[#E0CCE3] text-xs text-[#5E5C63]">
+            <span className="font-medium text-[#54205F]">Temas abordados:</span>{' '}
             {article.keywords.join(' · ')}
           </p>
         )}
 
-        <div className="mt-12 p-8 bg-[#F5F1E8] rounded-[6px] border border-[#D8C6A5]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="mt-12 p-8 bg-[#F0E2F1] rounded-[6px] border border-[#E0CCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <h2 className="font-serif text-xl font-medium text-[#1F2D26]">
+            <h2 className="font-serif text-xl font-medium text-[#54205F]">
               Aprofunde esta reflexão
             </h2>
-            <p className="mt-1.5 text-sm text-[#4A5850]">
+            <p className="mt-1.5 text-sm text-[#303033]">
               Conheça os livros publicados por Glaucia Freitas sobre bem-estar e equilíbrio.
             </p>
           </div>
           <a
             href="/livros"
             onClick={(e) => handleLink(e, '/livros')}
-            className="inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors whitespace-nowrap shrink-0"
           >
             Conheça os livros
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
           </a>
         </div>
 
@@ -283,19 +283,19 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
           <a
             href="/artigos"
             onClick={(e) => handleLink(e, '/artigos')}
-            className="inline-flex items-center gap-2 text-sm text-[#55615B] hover:text-[#234C38] transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F] transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
             Voltar para todos os artigos
           </a>
         </div>
       </div>
 
       {related.length > 0 && (
-        <section className="bg-[#F5F1E8] py-16 border-t border-[#D8C6A5]/60">
+        <section className="bg-[#FFF9EF] py-16 border-t border-[#E0CCE3]">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <BotanicalDivider className="mb-10" />
-            <h2 className="font-serif text-2xl font-medium text-[#1F2D26] mb-10 text-center">
+            <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-10 text-center">
               Outras leituras recomendadas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-9">
@@ -304,7 +304,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
                   <a
                     href={`/artigos/${item.slug}`}
                     onClick={(e) => handleLink(e, `/artigos/${item.slug}`)}
-                    className="block aspect-[4/3] overflow-hidden rounded-[6px] bg-[#EBE4D6]"
+                    className="block aspect-[4/3] overflow-hidden rounded-[6px] bg-[#F0E2F1] border border-[#E0CCE3]/60"
                   >
                     <SafeImage
                       src={item.featured_image_url}
@@ -313,16 +313,16 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </a>
-                  <h3 className="mt-4 font-serif text-lg font-medium leading-[1.3] text-[#1F2D26]">
+                  <h3 className="mt-4 font-serif text-lg font-medium leading-[1.3] text-[#54205F]">
                     <a
                       href={`/artigos/${item.slug}`}
                       onClick={(e) => handleLink(e, `/artigos/${item.slug}`)}
-                      className="hover:text-[#234C38] transition-colors"
+                      className="hover:text-[#41174A] transition-colors"
                     >
                       {item.title}
                     </a>
                   </h3>
-                  <p className="mt-2 text-sm text-[#55615B] line-clamp-2">{item.excerpt}</p>
+                  <p className="mt-2 text-sm text-[#303033] line-clamp-2">{item.excerpt}</p>
                 </article>
               ))}
             </div>

@@ -55,21 +55,21 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
   };
 
   return (
-    <div className="bg-[#F5F1E8]">
+    <div className="bg-[#FFF9EF]">
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#68716B] mb-10">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-10">
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="hover:text-[#234C38] transition-colors"
+              className="hover:text-[#54205F] transition-colors"
             >
               Início
             </a>
-            <span className="mx-2" aria-hidden="true">
+            <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#1F2D26]">Sobre a autora</span>
+            <span className="text-[#54205F] font-medium">Sobre a autora</span>
           </nav>
 
           <div
@@ -81,7 +81,7 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
           >
             {settings.author_photo_url && (
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-[6px] bg-[#EBE4D6] aspect-[3/4] shadow-[0_14px_34px_-18px_rgba(31,45,38,0.22)]">
+                <div className="overflow-hidden rounded-[6px] bg-[#F0E2F1] aspect-[3/4] shadow-[0_14px_34px_-18px_rgba(84,32,95,0.22)]">
                   <SafeImage
                     src={settings.author_photo_url}
                     alt="Fotografia oficial de Glaucia Freitas"
@@ -94,11 +94,11 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
             )}
 
             <div className={settings.author_photo_url ? 'lg:col-span-7' : ''}>
-              <h1 className="font-serif text-[clamp(2.15rem,4vw,3.2rem)] font-medium leading-[1.14] text-[#1F2D26]">
+              <h1 className="font-serif text-[clamp(2.15rem,4vw,3.2rem)] font-medium leading-[1.14] text-[#54205F]">
                 Sobre Glaucia Freitas
               </h1>
 
-              <div className="mt-8 space-y-6 font-sans text-base sm:text-[17px] leading-[1.85] text-[#2F3E37] max-w-[60ch]">
+              <div className="mt-8 space-y-6 font-sans text-base sm:text-[17px] leading-[1.85] text-[#303033] max-w-[60ch]">
                 <p>
                   Glaucia Freitas é autora de livros voltados ao desenvolvimento pessoal, ao
                   bem-estar e à qualidade de vida.
@@ -120,15 +120,15 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
                 <a
                   href="/livros"
                   onClick={(e) => handleLink(e, '/livros')}
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#234C38] px-6 py-3 text-sm font-medium text-[#F5F1E8] hover:bg-[#1A3A2A] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
                 >
                   Conheça os livros
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
                 </a>
                 <a
                   href="/artigos"
                   onClick={(e) => handleLink(e, '/artigos')}
-                  className="inline-flex items-center justify-center rounded-[4px] border border-[#234C38] px-6 py-3 text-sm font-medium text-[#234C38] hover:bg-[#234C38] hover:text-[#F5F1E8] transition-colors"
+                  className="inline-flex items-center justify-center rounded-[4px] border border-[#78A928] px-6 py-3 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
                 >
                   Ler artigos
                 </a>
