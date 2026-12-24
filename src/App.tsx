@@ -2,6 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Article, Book, Category, SiteSettings } from '../shared/types.ts';
 import { Layout } from './components/Layout.tsx';
 import { api } from './lib/api.ts';
+import { INITIAL_ARTICLES } from './data/articles.ts';
+import { INITIAL_BOOKS } from './data/books.ts';
+import { INITIAL_CATEGORIES } from './data/categories.ts';
+import { INITIAL_SITE_SETTINGS } from './data/site.ts';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
 import { ArticleDetailPage } from './pages/ArticleDetailPage.tsx';
@@ -14,25 +18,6 @@ import { ContactPage } from './pages/ContactPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
 
-const FALLBACK_SETTINGS: SiteSettings = {
-  brand_name: 'Glaucia Freitas — Autora',
-  slogan: 'Cuidar de si é o começo de uma vida melhor.',
-  institutional_description:
-    'Glaucia Freitas é autora de livros voltados ao desenvolvimento pessoal, ao bem-estar e à qualidade de vida.',
-  contact_email: '',
-  canonical_url: 'https://glauciafreitas.vercel.app',
-  author_photo_url: '',
-  social_instagram: '',
-  social_facebook: '',
-  social_youtube: '',
-  social_linkedin: '',
-  seo_default_title: 'Glaucia Freitas — Autora | Bem-Estar e Desenvolvimento Pessoal',
-  seo_default_description:
-    'Cuidar de si é o começo de uma vida melhor. Conheça os livros e artigos de Glaucia Freitas sobre bem-estar, equilíbrio emocional e autoconhecimento.',
-  default_og_image_url: '/src/assets/images/hero_mountains_nature_1798147553005.jpg',
-  updated_at: '',
-};
-
 function normalizeLocation(): { pathname: string; search: string } {
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   return { pathname, search: window.location.search || '' };
@@ -40,11 +25,25 @@ function normalizeLocation(): { pathname: string; search: string } {
 
 export default function App() {
   const [loc, setLoc] = useState(normalizeLocation);
-  const [settings, setSettings] = useState<SiteSettings>(FALLBACK_SETTINGS);
-  const [books, setBooks] = useState<Book[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [recentArticles, setRecentArticles] = useState<Article[]>([]);
-  const [bootError, setBootError] = useState(false);
+  const [settings, setSettings] = useState<SiteSettings>(INITIAL_SITE_SETTINGS);
+  const [books, setBooks] = useState<Book[]>(() =>
+    [...INITIAL_BOOKS]
+      .filter((b) => b.status === 'published')
+      .sort((a, b) => a.display_order - b.display_order)
+  );
+  const [categories, setCategories] = useState<Category[]>(() =>
+    [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order)
+  );
+  const [recentArticles, setRecentArticles] = useState<Article[]>(() =>
+    [...INITIAL_ARTICLES]
+      .filter((a) => a.status === 'published')
+      .sort(
+        (a, b) =>
+          new Date(b.published_at || b.created_at).getTime() -
+          new Date(a.published_at || a.created_at).getTime()
+      )
+      .slice(0, 3)
+  );
 
   const loadSite = useCallback(async () => {
     try {
@@ -53,9 +52,8 @@ export default function App() {
       setBooks(data.books);
       setCategories(data.categories);
       setRecentArticles(data.recentArticles);
-      setBootError(false);
     } catch {
-      setBootError(true);
+      // Initial local seed data remains visible
     }
   }, []);
 
@@ -157,14 +155,6 @@ export default function App() {
       settings={settings}
       books={books}
     >
-      {bootError && (
-        <div
-          role="alert"
-          className="bg-[#EBE4D6] border-b border-[#D8C6A5] px-5 py-3 text-center text-sm text-[#1F2D26]"
-        >
-          Não foi possível carregar os dados mais recentes. Tente recarregar a página.
-        </div>
-      )}
       {pageContent}
     </Layout>
   );

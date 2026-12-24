@@ -7,6 +7,10 @@ import type {
   DashboardStats,
   SiteSettings,
 } from '../../shared/types.ts';
+import { INITIAL_ARTICLES } from '../data/articles.ts';
+import { INITIAL_BOOKS } from '../data/books.ts';
+import { INITIAL_CATEGORIES } from '../data/categories.ts';
+import { INITIAL_SITE_SETTINGS } from '../data/site.ts';
 
 export interface PublicSitePayload {
   settings: SiteSettings;
@@ -15,7 +19,48 @@ export interface PublicSitePayload {
   recentArticles: Article[];
 }
 
+function isArticleVisible(article: Article, nowMs = Date.now()): boolean {
+  if (article.status === 'published') return true;
+  if (article.status === 'scheduled' && article.published_at) {
+    const t = new Date(article.published_at).getTime();
+    return !Number.isNaN(t) && t <= nowMs;
+  }
+  return false;
+}
+
+function getLocalSitePayload(): PublicSitePayload {
+  const now = Date.now();
+  const books = [...INITIAL_BOOKS]
+    .filter((b) => b.status === 'published')
+    .sort((a, b) => a.display_order - b.display_order);
+  const categories = [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order);
+  const recentArticles = [...INITIAL_ARTICLES]
+    .filter((a) => isArticleVisible(a, now))
+    .sort(
+      (a, b) =>
+        new Date(b.published_at || b.created_at).getTime() -
+        new Date(a.published_at || a.created_at).getTime()
+    )
+    .slice(0, 3);
+  return {
+    settings: INITIAL_SITE_SETTINGS,
+    categories,
+    books,
+    recentArticles,
+  };
+}
+
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') || '';
+  return ct.includes('application/json');
+}
+
 async function parseResponse<T>(res: Response): Promise<T> {
+  if (!isJsonResponse(res)) {
+    throw new Error(
+      'O servidor de administração não está disponível neste ambiente estático.'
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const message =
@@ -25,6 +70,38 @@ async function parseResponse<T>(res: Response): Promise<T> {
     throw new Error(message);
   }
   return data as T;
+}
+
+/**
+ * Fetches public JSON from the Express API when running with a backend server.
+ * When deployed as a static Vite site (e.g., Vercel), where /api/* is absent or
+ * returns HTML/404, gracefully falls back to the bundled local content modules.
+ */
+async function fetchPublicJsonWithFallback<T>(url: string, fallback: () => T): Promise<T> {
+  try {
+    const res = await fetch(url);
+    if (res.ok && isJsonResponse(res)) {
+      return (await res.json()) as T;
+    }
+    if (res.status === 404 && isJsonResponse(res)) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(
+        data && typeof data.error === 'string' ? data.error : 'Conteúdo não encontrado.'
+      );
+    }
+  } catch (err) {
+    if (
+      err instanceof Error &&
+      err.message !== 'Failed to fetch' &&
+      !err.message.startsWith('NetworkError') &&
+      (err.message === 'Livro não encontrado.' ||
+        err.message === 'Artigo não encontrado.' ||
+        err.message === 'Conteúdo não encontrado.')
+    ) {
+      throw err;
+    }
+  }
+  return fallback();
 }
 
 function authHeaders(token: string | null): HeadersInit {
@@ -38,32 +115,104 @@ function authHeaders(token: string | null): HeadersInit {
 }
 
 export const api = {
-  // Public
-  getSite: () => fetch('/api/public/site').then((r) => parseResponse<PublicSitePayload>(r)),
-  getBooks: () => fetch('/api/public/books').then((r) => parseResponse<{ books: Book[] }>(r)),
+  // Public (API-first with bundled local data fallback for static hosting like Vercel)
+  getSite: () => fetchPublicJsonWithFallback<PublicSitePayload>('/api/public/site', getLocalSitePayload),
+  getBooks: () =>
+    fetchPublicJsonWithFallback<{ books: Book[] }>('/api/public/books', () => ({
+      books: [...INITIAL_BOOKS]
+        .filter((b) => b.status === 'published')
+        .sort((a, b) => a.display_order - b.display_order),
+    })),
   getBook: (slug: string) =>
-    fetch(`/api/public/books/${encodeURIComponent(slug)}`).then((r) =>
-      parseResponse<{ book: Book; otherBooks: Book[] }>(r)
+    fetchPublicJsonWithFallback<{ book: Book; otherBooks: Book[] }>(
+      `/api/public/books/${encodeURIComponent(slug)}`,
+      () => {
+        const book = INITIAL_BOOKS.find((b) => b.slug === slug && b.status === 'published');
+        if (!book) {
+          throw new Error('Livro não encontrado.');
+        }
+        const otherBooks = [...INITIAL_BOOKS]
+          .filter((b) => b.id !== book.id && b.status === 'published')
+          .sort((a, b) => a.display_order - b.display_order);
+        return { book, otherBooks };
+      }
     ),
   getArticles: (params?: { categoria?: string; busca?: string }) => {
     const q = new URLSearchParams();
     if (params?.categoria) q.set('categoria', params.categoria);
     if (params?.busca) q.set('busca', params.busca);
     const qs = q.toString();
-    return fetch(`/api/public/articles${qs ? `?${qs}` : ''}`).then((r) =>
-      parseResponse<{ articles: Article[]; categories: Category[] }>(r)
+    return fetchPublicJsonWithFallback<{ articles: Article[]; categories: Category[] }>(
+      `/api/public/articles${qs ? `?${qs}` : ''}`,
+      () => {
+        const now = Date.now();
+        let articles = INITIAL_ARTICLES.filter((a) => isArticleVisible(a, now));
+        if (params?.categoria) {
+          const cat = INITIAL_CATEGORIES.find((c) => c.slug === params.categoria);
+          articles = cat ? articles.filter((a) => a.category_id === cat.id) : [];
+        }
+        if (params?.busca) {
+          const needle = params.busca.toLowerCase();
+          articles = articles.filter(
+            (a) =>
+              a.title.toLowerCase().includes(needle) ||
+              a.excerpt.toLowerCase().includes(needle) ||
+              a.keywords.some((k) => k.toLowerCase().includes(needle))
+          );
+        }
+        articles.sort(
+          (a, b) =>
+            new Date(b.published_at || b.created_at).getTime() -
+            new Date(a.published_at || a.created_at).getTime()
+        );
+        return {
+          articles,
+          categories: [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order),
+        };
+      }
     );
   },
   getArticle: (slug: string) =>
-    fetch(`/api/public/articles/${encodeURIComponent(slug)}`).then((r) =>
-      parseResponse<{ article: Article; category: Category | null; related: Article[] }>(r)
+    fetchPublicJsonWithFallback<{ article: Article; category: Category | null; related: Article[] }>(
+      `/api/public/articles/${encodeURIComponent(slug)}`,
+      () => {
+        const now = Date.now();
+        const article = INITIAL_ARTICLES.find(
+          (a) => a.slug === slug && isArticleVisible(a, now)
+        );
+        if (!article) {
+          throw new Error('Artigo não encontrado.');
+        }
+        const category = INITIAL_CATEGORIES.find((c) => c.id === article.category_id) || null;
+        const related = INITIAL_ARTICLES.filter(
+          (a) => a.id !== article.id && isArticleVisible(a, now)
+        )
+          .sort((a, b) => {
+            const sameA = a.category_id === article.category_id ? 1 : 0;
+            const sameB = b.category_id === article.category_id ? 1 : 0;
+            if (sameA !== sameB) return sameB - sameA;
+            return (
+              new Date(b.published_at || b.created_at).getTime() -
+              new Date(a.published_at || a.created_at).getTime()
+            );
+          })
+          .slice(0, 3);
+        return { article, category, related };
+      }
     ),
   sendContact: (payload: { name: string; email: string; subject: string; message: string }) =>
     fetch('/api/public/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-    }).then((r) => parseResponse<{ ok: boolean; id: string }>(r)),
+    }).then((r) => {
+      if (!isJsonResponse(r)) {
+        throw new Error(
+          'O envio direto do formulário requer o servidor ativo. Configure um e-mail de contato ou backend para receber mensagens.'
+        );
+      }
+      return parseResponse<{ ok: boolean; id: string }>(r);
+    }),
 
   // Admin auth
   getAuthStatus: () =>
