@@ -1,0 +1,234 @@
+{
+  "books": [
+    {
+      "id": "book-emagreca",
+      "title": "Emagreça de uma Vez por Todas",
+      "subtitle": "Estratégias realistas para emagrecer sem sofrimento e sem culpa.",
+      "slug": "emagreca-de-uma-vez-por-todas",
+      "category": "Emagrecimento consciente",
+      "short_description": "Uma abordagem realista para compreender o processo de emagrecimento e construir hábitos saudáveis, respeitando seu ritmo e sua rotina.",
+      "commercial_description": "Emagrecer não precisa ser uma jornada marcada por culpa, sofrimento ou cobranças constantes. Este livro apresenta uma abordagem realista para compreender o processo de emagrecimento e desenvolver hábitos mais saudáveis, respeitando seu ritmo e sua realidade.",
+      "content_presentation": "Ao longo das páginas, a leitura convida a observar a relação com a alimentação, a rotina e as escolhas diárias de forma gentil e consistente. Em vez de propostas extremas ou soluções imediatas, o livro oferece reflexões e orientações práticas que ajudam a transformar pequenas decisões em mudanças duradouras.",
+      "themes": [
+        "Emagrecimento consciente",
+        "Hábitos saudáveis",
+        "Relação equilibrada com a alimentação",
+        "Constância",
+        "Qualidade de vida"
+      ],
+      "target_audience": [
+        "Pessoas que desejam desenvolver uma relação mais tranquila e consciente com a alimentação.",
+        "Leitores cansados de ciclos de restrição severa e cobrança excessiva.",
+        "Quem busca construir hábitos possíveis de manter na rotina real."
+      ],
+      "reading_benefits": [
+        "Mais clareza sobre os fatores cotidianos que influenciam os hábitos alimentares.",
+        "Estímulo à construção gradual de constância, sem rigidez desnecessária.",
+        "Reflexões práticas para alinhar autocuidado e qualidade de vida."
+      ],
+      "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/1-emagrecer-livro-600.jpg",
+      "cover_theme": "forest",
+      "amazon_url": "",
+      "google_play_url": "",
+      "display_order": 1,
+      "status": "published",
+      "created_at": "2026-03-10T12:00:00.000Z",
+      "updated_at": "2026-03-10T12:00:00.000Z"
+    },
+    {
+      "id": "book-ansiedade",
+      "title": "Acalme a Ansiedade",
+      "subtitle": "Um guia prático para encontrar paz interior e retomar o controle da sua vida.",
+      "slug": "acalme-a-ansiedade",
+      "category": "Saúde emocional",
+      "short_description": "Reflexões e orientações práticas para compreender melhor as emoções e cultivar tranquilidade em meio ao ritmo acelerado do dia a dia.",
+      "commercial_description": "Quando a mente não desacelera, até os momentos mais simples podem se tornar difíceis. Este livro apresenta reflexões e orientações práticas para compreender melhor as emoções, desenvolver o autoconhecimento e cultivar uma relação mais equilibrada com os pensamentos e sentimentos.",
+      "content_presentation": "Com linguagem acolhedora e direta, a obra aborda situações comuns da rotina em que a inquietação mental se faz presente. Cada capítulo propõe pausas conscientes e caminhos acessíveis para organizar os pensamentos, reconhecer sinais de desgaste emocional e fortalecer o equilíbrio interior.",
+      "themes": [
+        "Ansiedade",
+        "Autoconhecimento",
+        "Tranquilidade interior",
+        "Equilíbrio emocional",
+        "Práticas para o cotidiano"
+      ],
+      "target_audience": [
+        "Leitores que sentem a mente frequentemente agitada e desejam desacelerar.",
+        "Pessoas interessadas em compreender melhor os próprios pensamentos e emoções.",
+        "Quem procura práticas simples de pausa e presença para o dia a dia."
+      ],
+      "reading_benefits": [
+        "Olhar mais atento sobre gatilhos e padrões emocionais cotidianos.",
+        "Convite à criação de pequenas pausas de calma e autoconhecimento.",
+        "Abordagem respeitosa que valoriza o equilíbrio emocional como prática contínua."
+      ],
+      "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/2-ansiedade-livro-600.jpg",
+      "cover_theme": "navy",
+      "amazon_url": "",
+      "google_play_url": "",
+      "display_order": 2,
+      "status": "published",
+      "created_at": "2026-03-10T12:00:00.000Z",
+      "updated_at": "2026-03-10T12:00:00.000Z"
+    },
+    {
+      "id": "book-bem-estar",
+      "title": "Bem-Estar Integrativo (Visão Holística)",
+      "subtitle": "O caminho para uma vida equilibrada e com propósito.",
+      "slug": "bem-estar-integrativo",
+      "category": "Bem-estar integral",
+      "short_description": "Uma jornada estruturada em cinco pilares essenciais — propósito, conexão, presença, ritmo e ambiente — e um plano de 21 dias de integração.",
+      "commercial_description": "Uma vida equilibrada não depende de uma única mudança, mas da maneira como diferentes áreas da nossa existência se conectam. Este livro apresenta cinco pilares fundamentais: propósito, conexão, presença, ritmo e ambiente.",
+      "content_presentation": "A proposta convida o leitor a enxergar o cuidado consigo de forma ampla, observando como o propósito orienta as escolhas, como as conexões nutrem a jornada, como a presença transforma o cotidiano, como o ritmo respeita os limites pessoais e como o ambiente influencia o estado interior. Ao final, um plano de 21 dias de integração auxilia a colocar essas reflexões em prática com leveza.",
+      "themes": [
+        "Propósito",
+        "Conexão",
+        "Presença",
+        "Ritmo",
+        "Ambiente",
+        "Autoconhecimento",
+        "Plano de 21 dias de integração"
+      ],
+      "target_audience": [
+        "Pessoas que desejam cuidar da vida de forma integral, além de hábitos isolados.",
+        "Leitores que buscam alinhar rotina, ambiente, relações e propósito pessoal.",
+        "Quem aprecia uma jornada estruturada para experimentar novas práticas aos poucos."
+      ],
+      "reading_benefits": [
+        "Visão integrada das áreas que sustentam o bem-estar no cotidiano.",
+        "Organização clara em cinco pilares fáceis de retomar e revisar.",
+        "Roteiro gradual de 21 dias para experimentar mudanças no próprio ritmo."
+      ],
+      "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/3-bem-estar-integrativo-livro-600.jpg",
+      "cover_theme": "sage",
+      "amazon_url": "",
+      "google_play_url": "",
+      "display_order": 3,
+      "status": "published",
+      "created_at": "2026-03-10T12:00:00.000Z",
+      "updated_at": "2026-03-10T12:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-emagrecimento",
+      "name": "Emagrecimento e Hábitos Saudáveis",
+      "slug": "emagrecimento-e-habitos-saudaveis",
+      "description": "Reflexões e práticas acessíveis para cultivar constância, alimentação equilibrada e cuidado sem culpa.",
+      "image_url": "/src/assets/images/category_healthy_habits_1798147553737.jpg",
+      "display_order": 1
+    },
+    {
+      "id": "cat-ansiedade",
+      "name": "Ansiedade e Saúde Emocional",
+      "slug": "ansiedade-e-saude-emocional",
+      "description": "Caminhos para desacelerar a mente, reconhecer emoções e construir serenidade no cotidiano.",
+      "image_url": "/src/assets/images/category_emotional_health_1798147554056.jpg",
+      "display_order": 2
+    },
+    {
+      "id": "cat-bem-estar",
+      "name": "Bem-Estar e Qualidade de Vida",
+      "slug": "bem-estar-e-qualidade-de-vida",
+      "description": "Um olhar integrado sobre ritmo, presença, ambiente e escolhas que sustentam uma vida equilibrada.",
+      "image_url": "/src/assets/images/category_holistic_wellbeing_1798147554480.jpg",
+      "display_order": 3
+    },
+    {
+      "id": "cat-autoconhecimento",
+      "name": "Autoconhecimento e Desenvolvimento Pessoal",
+      "slug": "autoconhecimento-e-desenvolvimento-pessoal",
+      "description": "Ideias e exercícios de reflexão para alinhar hábitos, propósito e escolhas conscientes.",
+      "image_url": "/src/assets/images/category_self_knowledge_1798147555421.jpg",
+      "display_order": 4
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-habitos-constantes",
+      "title": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
+      "subtitle": "Pequenos ajustes consistentes costumam ser mais sustentáveis do que grandes recomeços.",
+      "slug": "como-construir-habitos-saudaveis-sem-obrigacao",
+      "excerpt": "Quando tentamos mudar tudo de uma vez, a exaustão chega antes da constância. Veja como tornar o cuidado diário mais leve e realista.",
+      "content": "<p>Muitas mudanças começam com entusiasmo e listas extensas de metas. Com o passar das semanas, porém, o ritmo real do cotidiano se impõe e o que parecia simples passa a soar como cobrança.</p>\n<h2>A força dos ajustes possíveis</h2>\n<p>Em vez de buscar perfeição desde o primeiro dia, vale perguntar: qual pequeno passo cabe honestamente na minha rotina de hoje? Um copo de água ao acordar, uma refeição feita com mais atenção ou alguns minutos de caminhada abrem espaço para a continuidade.</p>\n<blockquote>Cuidar de si é um diálogo diário com o próprio ritmo, não uma disputa contra o calendário.</blockquote>\n<h2>Constância acima de intensidade</h2>\n<p>Hábitos duradouros raramente nascem de restrições rígidas. Eles ganham força quando respeitam sua história, seu descanso e suas prioridades reais.</p>\n<ul>\n<li>Escolha uma mudança por vez e observe como ela se encaixa no dia a dia.</li>\n<li>Evite transformar deslizes pontuais em motivo para abandonar todo o processo.</li>\n<li>Valorize o progresso discreto e a relação equilibrada com a alimentação.</li>\n</ul>\n<h3>Um convite à pausa</h3>\n<p>Antes de planejar novas metas, reserve um momento para reconhecer o que já funciona bem na sua rotina. A partir daí, construir novos hábitos torna-se um caminho mais sereno e possível.</p>",
+      "featured_image_url": "/src/assets/images/category_healthy_habits_1798147553737.jpg",
+      "category_id": "cat-emagrecimento",
+      "author_name": "Glaucia Freitas",
+      "published_at": "2026-03-08T10:00:00.000Z",
+      "status": "published",
+      "seo_title": "Como construir hábitos saudáveis com constância | Glaucia Freitas",
+      "seo_description": "Reflexões práticas sobre como desenvolver hábitos saudáveis sem culpa, respeitando seu ritmo e sua rotina.",
+      "keywords": [
+        "hábitos saudáveis",
+        "emagrecimento consciente",
+        "constância",
+        "bem-estar"
+      ],
+      "created_at": "2026-03-08T10:00:00.000Z",
+      "updated_at": "2026-03-08T10:00:00.000Z"
+    },
+    {
+      "id": "art-pausas-mente-acelerada",
+      "title": "Pequenas pausas para desacelerar quando a mente não para",
+      "subtitle": "Estratégias simples de presença para atravessar dias intensos com mais serenidade.",
+      "slug": "pequenas-pausas-para-desacelerar-a-mente",
+      "excerpt": "Quando o fluxo de pensamentos se intensifica, gestos curtos e conscientes podem ajudar a recuperar clareza e equilíbrio emocional.",
+      "content": "<p>Nem sempre é possível mudar o volume de compromissos de um dia para o outro. Ainda assim, é possível transformar a maneira como atravessamos esses períodos, criando pequenos intervalos de respiro.</p>\n<h2>Reconhecer antes de reagir</h2>\n<p>O primeiro passo costuma ser perceber os sinais de aceleração: respiração curta, dificuldade de concentração ou a sensação de estar sempre atrasado. Nomear o que acontece reduz a confusão mental.</p>\n<h2>Três gestos breves para o cotidiano</h2>\n<ol>\n<li><strong>Respiração intencional:</strong> interrompa por alguns instantes o que está fazendo e observe três respirações completas, sem pressa.</li>\n<li><strong>Contato com o ambiente:</strong> apoie os pés firmemente no chão e repare na luz, nos sons e nas texturas ao redor.</li>\n<li><strong>Organização no papel:</strong> escreva as preocupações do momento para tirá-las do ciclo repetitivo dos pensamentos.</li>\n</ol>\n<blockquote>A tranquilidade interior não exige silêncio absoluto ao redor; ela começa quando abrimos espaço para escutar o que sentimos.</blockquote>\n<p>Essas práticas não substituem acompanhamento profissional quando necessário, mas oferecem um ponto de apoio gentil para cultivar presença e cuidado emocional na rotina.</p>",
+      "featured_image_url": "/src/assets/images/category_emotional_health_1798147554056.jpg",
+      "category_id": "cat-ansiedade",
+      "author_name": "Glaucia Freitas",
+      "published_at": "2026-02-26T10:00:00.000Z",
+      "status": "published",
+      "seo_title": "Pequenas pausas para desacelerar a mente | Glaucia Freitas",
+      "seo_description": "Orientações simples de presença e pausa consciente para lidar com dias intensos e cultivar equilíbrio emocional.",
+      "keywords": [
+        "ansiedade",
+        "saúde emocional",
+        "presença",
+        "equilíbrio interior"
+      ],
+      "created_at": "2026-02-26T10:00:00.000Z",
+      "updated_at": "2026-02-26T10:00:00.000Z"
+    },
+    {
+      "id": "art-cinco-pilares-equilibrio",
+      "title": "Os cinco pilares de uma vida mais equilibrada e conectada",
+      "subtitle": "Propósito, conexão, presença, ritmo e ambiente como caminhos complementares de bem-estar.",
+      "slug": "cinco-pilares-vida-equilibrada",
+      "excerpt": "O bem-estar não nasce de uma mudança isolada, mas do diálogo harmonioso entre as diferentes dimensões da nossa rotina.",
+      "content": "<p>Quando falamos em qualidade de vida, é comum focar em apenas um hábito específico. Porém, a experiência cotidiana mostra que tudo se conecta: a forma como descansamos influencia nossas escolhas, e o ambiente onde vivemos molda nosso estado emocional.</p>\n<h2>Cinco dimensões para observar com atenção</h2>\n<ul>\n<li><strong>Propósito:</strong> a direção que dá sentido às escolhas e ajuda a priorizar o que realmente importa.</li>\n<li><strong>Conexão:</strong> o cuidado com os vínculos que fortalecem nossa caminhada.</li>\n<li><strong>Presença:</strong> a capacidade de habitar o momento atual com mais atenção e menos dispersão.</li>\n<li><strong>Ritmo:</strong> o equilíbrio entre ação e pausa, respeitando limites naturais.</li>\n<li><strong>Ambiente:</strong> a maneira como os espaços ao redor acolhem ou sobrecarregam nosso dia.</li>\n</ul>\n<h2>Integrar aos poucos</h2>\n<p>Observar esses cinco pilares não significa reorganizar toda a vida de uma vez. Escolher um único pilar para cuidar com mais atenção durante algumas semanas já abre caminhos significativos de reflexão e mudança.</p>",
+      "featured_image_url": "/src/assets/images/category_holistic_wellbeing_1798147554480.jpg",
+      "category_id": "cat-bem-estar",
+      "author_name": "Glaucia Freitas",
+      "published_at": "2026-02-14T10:00:00.000Z",
+      "status": "published",
+      "seo_title": "Cinco pilares para uma vida equilibrada | Glaucia Freitas",
+      "seo_description": "Conheça os cinco pilares do bem-estar integrativo: propósito, conexão, presença, ritmo e ambiente.",
+      "keywords": [
+        "bem-estar integrativo",
+        "qualidade de vida",
+        "propósito",
+        "presença"
+      ],
+      "created_at": "2026-02-14T10:00:00.000Z",
+      "updated_at": "2026-02-14T10:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "brand_name": "Glaucia Freitas — Autora",
+    "slogan": "Cuidar de si é o começo de uma vida melhor.",
+    "institutional_description": "Glaucia Freitas é autora de livros voltados ao desenvolvimento pessoal, ao bem-estar e à qualidade de vida.",
+    "contact_email": "",
+    "canonical_url": "https://glauciafreitas.vercel.app",
+    "author_photo_url": "",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_youtube": "",
+    "social_linkedin": "",
+    "seo_default_title": "Glaucia Freitas — Autora | Bem-Estar e Desenvolvimento Pessoal",
+    "seo_default_description": "Cuidar de si é o começo de uma vida melhor. Conheça os livros e artigos de Glaucia Freitas sobre bem-estar, equilíbrio emocional e autoconhecimento.",
+    "default_og_image_url": "/src/assets/images/hero_mountains_nature_1798147553005.jpg",
+    "updated_at": "2026-03-10T12:00:00.000Z"
+  },
+  "messages": [],
+  "adminCredential": null
+}
